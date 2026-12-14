@@ -2,10 +2,10 @@
 
 **FET445 Veri Madenciliği · Final Projesi · Rota: Sınıflandırma**
 
-| Ekip üyesi | Öğrenci no | Sorumluluk |
-|---|---|---|
-| Nehir Sevil | 23040301072 | Veri edinme ve hazırlığı, EDA, bölme, temel model, lojistik regresyon, sızıntı ablasyonu |
-| Yusuf Akıllı | 23040301062 | Değerlendirme çerçevesi, karar ağacı, k-NN, model karşılaştırması, nihai test, hata analizi |
+| Ekip üyesi | Öğrenci no | Öznitelik seçim yolu | Modeller (kukla → temel → topluluk) | Notebook'lar |
+|---|---|---|---|---|
+| Nehir Sevil | 23040301072 | Filtre: ANOVA F (`SelectKBest`) | Kukla · Lojistik regresyon, Naive Bayes · Rastgele orman, HGB | N1 veri sözlüğü + EDA, N2 modelleme, N3 sızıntı ablasyonu |
+| Yusuf Akıllı | 23040301062 | Gömülü: Extra Trees önemi (`SelectFromModel`) | Kukla · Karar ağacı, k-NN · Extra Trees, AdaBoost | Y1 modelleme, Y2 ekip karşılaştırması + hata analizi |
 
 - **Rapor:** `reports/<Ad>_<No>_PhishGuard_FET445_ProjectReport.pdf`
 - **Proje önerisi:** [`reports/YusufAkilli_23040301062_PhishGuard_FET445_ProjectOutline.pdf`](reports/YusufAkilli_23040301062_PhishGuard_FET445_ProjectOutline.pdf)
@@ -18,7 +18,7 @@ Bir bağlantı açılmadan önce, **yalnızca URL metninden** çıkarılan özni
 - **Hedef:** `phishing` = 1 (oltalama, pozitif sınıf, %42,7) / 0 (meşru)
 - **Yapılandırma A:** yalnızca URL öznitelikleri (16 sayısal + 3 ikili + TLD)
 - **Yapılandırma B:** A + sayfa içeriği öznitelikleri (14 sayısal + 14 ikili)
-- **Modeller:** temel model (çoğunluk sınıfı), lojistik regresyon, karar ağacı, k-NN
+- **Ortak referans öznitelik kümesi:** ön işleme sonrası 68 sütun (B); her üye kendi tekniğiyle bir alt küme seçer
 
 ## Veri seti
 
@@ -39,21 +39,20 @@ Python 3.12 ile test edilmiştir.
 python -m venv .venv
 # Windows: .venv\Scripts\activate    macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
-python tum_notebooklari_calistir.py   # veriyi indirir + 6 notebook'u sırayla çalıştırır (~20-30 dk)
+python tum_notebooklari_calistir.py   # veriyi indirir + 5 notebook'u sırayla çalıştırır (20 çekirdekte ~45 dk)
 ```
 
-Notebook'lar tek tek de çalıştırılabilir; **sıra önemlidir** (bölme dosyası N1'de, sonuç dosyaları N2/Y1/Y2'de üretilir, Y3 hepsini okur):
+Notebook'lar tek tek de çalıştırılabilir; **sıra önemlidir** (bölme N1'de, sonuç dosyaları N2/N3/Y1'de üretilir, Y2 hepsini okur):
 
 | Sıra | Notebook | İçerik |
 |---|---|---|
-| 1 | `nehir/NehirSevil_23040301072_PhishGuard_FET445_1.ipynb` | Veri edinme, veri kalitesi, **test kümesinin ayrılması**, EDA, sızıntı ve kısayol taraması |
-| 2 | `nehir/NehirSevil_23040301072_PhishGuard_FET445_2.ipynb` | Ön işleme pipeline'ı, temel model, lojistik regresyon, katsayı yorumu |
+| 1 | `nehir/NehirSevil_23040301072_PhishGuard_FET445_1.ipynb` | Veri tanıtımı, **veri sözlüğü**, veri kalitesi, ortak hazırlık prosedürü, **gruplu bölme**, EDA (yalnız eğitim) |
+| 2 | `nehir/NehirSevil_23040301072_PhishGuard_FET445_2.ipynb` | ANOVA-F seçimi + k seçimi; kukla, LR, NB, RF, HGB × {Tümü, ANOVA-F}; son model, **tek test**, karşılaştırma tablosu |
 | 3 | `nehir/NehirSevil_23040301072_PhishGuard_FET445_3.ipynb` | Sızıntı ablasyonu (şüpheli 3 sütun dahil/hariç) |
-| 4 | `yusuf/YusufAkilli_23040301062_PhishGuard_FET445_1.ipynb` | Karar ağacı, aşırı öğrenme analizi, okunabilir kurallar |
-| 5 | `yusuf/YusufAkilli_23040301062_PhishGuard_FET445_2.ipynb` | k-NN, alt örneklemle ayar, öğrenme eğrisi |
-| 6 | `yusuf/YusufAkilli_23040301062_PhishGuard_FET445_3.ipynb` | Karşılaştırma, A vs B, kısayol sağlamlığı, model/eşik seçimi, **nihai test**, hata analizi, permütasyon önemi |
+| 4 | `yusuf/YusufAkilli_23040301062_PhishGuard_FET445_1.ipynb` | Ağaç önemi seçimi + k seçimi; kukla, karar ağacı, k-NN, ET, AdaBoost × {Tümü, ağaç önemi}; son model, **tek test**, karşılaştırma tablosu |
+| 5 | `yusuf/YusufAkilli_23040301062_PhishGuard_FET445_2.ipynb` | **Zorunlu ekip tablosu**, genel en iyi, A vs B, kısayol sağlamlığı, hata analizi, permütasyon önemi, eşik, sınırlılıklar, katkı beyanı |
 
-Tüm rastgelelik `SEED = 42` ile sabitlenmiştir; aynı ortamda sonuçlar birebir tekrar eder.
+Tüm rastgelelik `SEED = 42` ile sabitlenmiştir; yollar proje köküne görelidir.
 
 ## Depo yapısı
 
@@ -62,14 +61,16 @@ phishguard/
 ├── nehir/                     # Nehir Sevil'in kodu
 │   ├── veri_indir.py          # UCI'den indirme
 │   ├── veri.py                # temizleme, öznitelik grupları, gruplu bölme
-│   ├── onisleme.py            # ColumnTransformer (log1p, ölçekleme, TLD one-hot)
+│   ├── onisleme.py            # ORTAK ön işleme (log1p, ölçekleme, TLD one-hot) + pipeline
+│   ├── secim.py               # Nehir'in seçim tekniği: ANOVA F filtresi
 │   └── NehirSevil_..._FET445_{1,2,3}.ipynb
 ├── yusuf/                     # Yusuf Akıllı'nın kodu
-│   ├── degerlendirme.py       # aynı katmanlarla ÇD, metrikler, eşik, nihai test
+│   ├── degerlendirme.py       # ORTAK protokol: modeller, GridSearchCV, aynı katmanlarla ÇD, tablolar, nihai test
+│   ├── secim.py               # Yusuf'un seçim tekniği: Extra Trees önemi (gömülü)
 │   ├── gorsel.py              # grafik yardımcıları
-│   └── YusufAkilli_..._FET445_{1,2,3}.ipynb
+│   └── YusufAkilli_..._FET445_{1,2}.ipynb
 ├── data/                      # raw/ (indirilir) ve processed/bolme.csv (üretilir) — depoda yok
-├── results/                   # ÇD sonuçları (cv/*.json), test sonuçları, özet tablolar
+├── results/                   # veri sözlüğü, ÇD (cv/*.json) ve test sonuçları, üye ve ekip tabloları
 ├── reports/                   # proje önerisi, rapor, video; figures/ altında tüm şekiller
 ├── requirements.txt
 └── tum_notebooklari_calistir.py
@@ -77,12 +78,12 @@ phishguard/
 
 ## Değerlendirme protokolü (sızıntısız)
 
-1. **Test kümesi önce ayrılır** (%20) ve yalnızca Y3'te, **bir kez** kullanılır. Hedefle ilgili tüm EDA eğitim kümesinde yapılır.
+1. **Test kümesi önce ayrılır** (%20) ve her üyenin son modeli için **bir kez** kullanılır (N2, Y1; Y2'de yalnızca genel en iyinin A sürümü). Hedefle ilgili tüm EDA eğitim kümesinde yapılır.
 2. Bölme **alan adına (Domain) göre gruplu ve tabakalıdır** (`StratifiedGroupKFold`): aynı alan adı hem eğitimde hem testte bulunmaz.
 3. Eğitim kümesinde **5 katmanlı gruplu tabakalı ÇD**; tüm modeller aynı katmanları kullanır (`data/processed/bolme.csv`).
-4. Ölçekleme, log dönüşümü ve TLD kodlama bir **Pipeline içinde, her katmanda yalnızca eğitim kısmında** öğrenilir.
+4. Ölçekleme, log dönüşümü, TLD kodlama **ve öznitelik seçimi** bir **Pipeline içinde, her katmanda yalnızca eğitim kısmında** öğrenilir.
 5. Hiperparametreler `GridSearchCV` ile ÇD PR-AUC'ye göre seçilir; karar eşiği katman-dışı (OOF) tahminlerden seçilir.
-6. Metrikler: **PR-AUC** (birincil), ROC-AUC, F1, kesinlik, duyarlılık; katmanlar boyunca **ortalama ± std**.
+6. Ortak ölçütler: **PR-AUC** (birincil), ROC-AUC, F1, duyarlılık; katmanlar boyunca **ortalama ± ss**. Son model kuralı: en yüksek ÇD PR-AUC, bir ss içindekilerden en az öznitelikli.
 7. Hedefi sızdıran 3 sütun (`URLSimilarityIndex`, `TLDLegitimateProb`, `URLCharProb`) ve kimlik/metin sütunları çıkarılmıştır.
 
 ## Temel bulgular
