@@ -1,0 +1,20 @@
+# Sanal ortam ve Python önbelleği
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Ham veri depoya konmaz (CC BY 4.0, UCI'den indirilir: python -m nehir.veri_indir)
+data/raw/
+
+# Kodla yeniden üretilebilen büyük ara çıktılar
+data/processed/
+results/oof/
+results/test/*_olasilik.csv
+
+
+# İşletim sistemi / editör
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
