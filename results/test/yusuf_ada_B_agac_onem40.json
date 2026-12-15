@@ -1,0 +1,29 @@
+{
+  "anahtar": "yusuf_ada_B_agac_onem40",
+  "uye": "Yusuf",
+  "model": "ada",
+  "model_adi": "AdaBoost",
+  "yapilandirma": "B",
+  "secim": "agac_onem",
+  "k": 40,
+  "params": {
+    "model__estimator__max_depth": 3,
+    "model__learning_rate": 0.5
+  },
+  "esik": 0.27500688607865986,
+  "egitim_suresi_sn": 46.925285299977986,
+  "esik_0_5": {
+    "pr_auc": 0.9999999110538345,
+    "roc_auc": 0.9999999336044338,
+    "f1": 0.9998507611182967,
+    "duyarlilik": 0.9997512932749701,
+    "kesinlik": 0.9999502487562189
+  },
+  "secilen_esik": {
+    "pr_auc": 0.9999999110538345,
+    "roc_auc": 0.9999999336044338,
+    "f1": 0.978249233613936,
+    "duyarlilik": 1.0,
+    "kesinlik": 0.9574245166206306
+  }
+}

@@ -88,36 +88,35 @@ phishguard/
 
 ## Temel bulgular
 
-**ÇD sonuçları (eğitim kümesi, 5 katman, ortalama ± std):**
+Tüm sayılar `tum_notebooklari_calistir.py` çıktısıdır (5 katmanlı gruplu ÇD, ortalama ± ss; test = %20, bir kez). Ayrıntılı tablolar: `results/tablo_nehir.md`, `results/tablo_yusuf.md`, `results/ekip_tablosu.md`.
 
-| Yap. | Model | PR-AUC | F1 | Kesinlik | Duyarlılık |
-|---|---|---|---|---|---|
-| A | Temel model | 0,4271 ± 0,0000 | 0,0000 | 0,0000 | 0,0000 |
-| A | Lojistik regresyon | **0,9991 ± 0,0002** | 0,9972 ± 0,0005 | 0,9998 ± 0,0001 | 0,9946 ± 0,0009 |
-| A | Karar ağacı | 0,9982 ± 0,0003 | 0,9917 ± 0,0006 | 0,9957 ± 0,0014 | 0,9878 ± 0,0011 |
-| A | k-NN | 0,9980 ± 0,0003 | 0,9936 ± 0,0007 | 0,9969 ± 0,0005 | 0,9904 ± 0,0011 |
-| B | Lojistik regresyon | **1,0000 ± 0,0000** | 0,9998 ± 0,0001 | 0,9999 ± 0,0001 | 0,9997 ± 0,0002 |
-| B | Karar ağacı | 0,9995 ± 0,0001 | 0,9939 ± 0,0010 | 0,9953 ± 0,0007 | 0,9925 ± 0,0023 |
-| B | k-NN | 0,9999 ± 0,0000 | 0,9984 ± 0,0003 | 0,9993 ± 0,0001 | 0,9974 ± 0,0005 |
+**Ekip özeti (yapılandırma B = URL + sayfa içeriği):**
 
-**Nihai test (seçilen model: lojistik regresyon, eşik 0,5):** A → PR-AUC 0,9990, F1 0,9972 · B → PR-AUC 1,0000, F1 0,9998.
+| Üye | Seçim yolu | Model | ÇD PR-AUC | ÇD F1 | Test PR-AUC | Test F1 |
+|---|---|---|---|---|---|---|
+| Nehir | — | Kukla (çoğunluk) | 0,42707 | 0,00000 | — | — |
+| Nehir | ANOVA-F (30) | Naive Bayes | 0,99834 ± 0,00042 | 0,99393 | — | — |
+| Nehir | ANOVA-F (30) | Lojistik regresyon | 1,00000 ± 0,00000 | 0,99977 | — | — |
+| Nehir | ANOVA-F (30) | Rastgele orman | 1,00000 ± 0,00000 | 0,99949 | — | — |
+| Nehir | **ANOVA-F (30)** | **HGB (son model)** | 1,00000 ± 0,00000 | 0,99965 | **1,00000** | **0,99983** |
+| Yusuf | Ağaç önemi (40) | Karar ağacı | 0,99917 ± 0,00046 | 0,99731 | — | — |
+| Yusuf | Ağaç önemi (40) | k-NN | 0,99995 ± 0,00003 | 0,99857 | — | — |
+| Yusuf | Ağaç önemi (40) | Extra Trees | 1,00000 ± 0,00000 | 0,99975 | — | — |
+| Yusuf | **Ağaç önemi (40)** | **AdaBoost (son model, genel en iyi)** | 1,00000 ± 0,00000 | 0,99992 | **1,00000** | **0,99985** |
 
-**Asıl bulgu: URL biçimi kısayolu.** Veri setindeki meşru URL'lerin **tamamı** `https://www.alanadi.uzantı` biçimindedir (yolu olmayan ana sayfalar). Modeller yalnızca bu biçimdeki URL'lerde değerlendirildiğinde ve bu alt kümede eğitildiğinde ("kısayolsuz eğitim", Y3 §3.1):
+- Öznitelik seçimi birincil ölçütte kayıpsızdır: ANOVA-F 68 → 30, ağaç önemi 68 → 40 öznitelik; iki tekniğin seçimleri büyük ölçüde örtüşür (Jaccard 0,75). Naive Bayes seçimden kazanç sağlar (+0,0019).
+- Aşırı öğrenme yok: eğitim–ÇD PR-AUC farkı tüm modellerde < 10⁻³ (en büyük: karar ağacı, +0,0007).
 
-| Yap. | Model | PR-AUC (zor alt küme, kısayolsuz eğitim, ÇD ort. ± std) |
+**Araştırma sorusu — yalnız URL (A) mı, URL + sayfa (B) mı?** Tüm veride fark küçüktür (A test PR-AUC 0,99849, B 1,00000). **Asıl bulgu URL biçimi kısayoludur:** veri setindeki meşru URL'lerin **tamamı** `https://www.alanadi.uzantı` biçimindedir. Yalnızca bu biçimdeki URL'lerde (zor alt küme, oltalama oranı ~%0,5 → rastgele PR-AUC ≈ 0,005) eğitilip değerlendirildiğinde (Y2 §4):
+
+| Son model | A (yalnız URL) | B (URL + sayfa) |
 |---|---|---|
-| A | Lojistik regresyon | 0,3352 ± 0,0688 |
-| A | Karar ağacı | 0,2005 ± 0,0436 |
-| A | k-NN | 0,3449 ± 0,0553 |
-| B | Lojistik regresyon | **0,9926 ± 0,0089** |
-| B | Karar ağacı | 0,9765 ± 0,0078 |
-| B | k-NN | 0,9901 ± 0,0105 |
+| Nehir — HGB | 0,2618 ± 0,0804 | 0,9497 ± 0,0437 |
+| Yusuf — AdaBoost | 0,3338 ± 0,0620 | **0,9965 ± 0,0066** |
 
-(Bu alt kümede oltalama oranı ~%0,5 olduğundan rastgele PR-AUC ≈ 0,005'tir.)
+**Sonuç:** Yalnızca URL'ye bakan modellerin ~0,999'luk başarısının büyük kısmı veri toplama artefaktıdır; sayfa içeriği biçimden bağımsız, sağlam bir sinyal taşır.
 
-**Sonuç:** Yalnızca URL'ye bakan modellerin ~0,999'luk başarısının büyük kısmı veri toplama artefaktından kaynaklanır. Sayfa içeriği öznitelikleri biçimden bağımsız, sağlam bir sinyal taşır. Bu veriyle "sayfayı indirmeden uyarı vermek yeterli mi?" sorusunun yanıtı **hayır**dır.
-
-Ek bulgular: (i) 3 sızıntılı sütun dahil edilseydi A'da hata ~9 kat azalmış görünecekti (N3). (ii) k-NN, LR'ye göre ~200 kat daha yavaş tahmin yapar. (iii) LR katsayıları, modelin "URL uzunluğu − alan adı uzunluğu" (yol uzunluğu) ve HTTPS bilgisine dayandığını gösterir.
+Ek bulgular: (i) 3 sızıntılı sütun dahil edilseydi A'da hata ~17 kat azalmış görünecekti (N3). (ii) Önceden belirlenen "kesinlik ≥ 0,95" eşik kuralı çok düşük eşik seçer ve gereksiz yanlış alarm üretir; 0,5 eşiği daha dengelidir (Y2 §8). (iii) k-NN katman başına ~23 sn ile en yavaş tahmin yapan modeldir.
 
 ## Kaynakça
 

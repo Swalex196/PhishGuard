@@ -88,8 +88,8 @@ def model_olustur(model: str, yapilandirma: str = "B", params: dict | None = Non
     return pipe
 
 
-def anahtar(model, yapilandirma="B", secim=None, k=None, sizintili=False) -> str:
-    s = f"{model}_{yapilandirma}_{secim or 'tumu'}"
+def anahtar(model, yapilandirma="B", secim=None, k=None, sizintili=False, uye="") -> str:
+    s = (f"{uye.lower()}_" if uye else "") + f"{model}_{yapilandirma}_{secim or 'tumu'}"
     if secim:
         s += f"{k}"
     return s + ("_sizintili" if sizintili else "")
@@ -168,9 +168,10 @@ def ayarla_ve_degerlendir(model: str, veri: Veri, param_izgara: dict | None = No
                           kaydet: bool = True) -> dict:
     """GridSearchCV ile ayar yapar; seçilen ayarı ortak 5 katmanda değerlendirir."""
     pipe = model_olustur(model, yapilandirma, secim=secim, k=k, sizintili=sizintili)
-    X, y = veri.X_egitim, veri.y_egitim
+    # Yalnızca modelin kullandığı sütunlar işçilere gönderilir (URL/Title metinleri bellek tüketir)
+    X, y = veri.X_egitim[oznitelik_seti(yapilandirma, sizintili=sizintili).tumu], veri.y_egitim
     ic_paralel = MODELLER[model][3] or secim == "agac_onem"
-    n_jobs = 5 if ic_paralel else -1
+    n_jobs = 5 if ic_paralel else 10
 
     t0 = time.perf_counter()
     izgara_kayit, en_iyi = [], {}
@@ -206,7 +207,7 @@ def ayarla_ve_degerlendir(model: str, veri: Veri, param_izgara: dict | None = No
 
     etiket, _ = SECIMLER[secim]
     sonuc = {
-        "anahtar": anahtar(model, yapilandirma, secim, k, sizintili),
+        "anahtar": anahtar(model, yapilandirma, secim, k, sizintili, uye),
         "uye": uye, "model": model, "model_adi": MODELLER[model][0], "aile": MODELLER[model][1],
         "yapilandirma": yapilandirma + ("+sızıntılı" if sizintili else ""),
         "secim": secim, "secim_yolu": SECIM_YOLU[secim], "k": k,
@@ -287,7 +288,7 @@ def _isaretle(df: pd.DataFrame, sutun_ort: dict[str, pd.Series], kucuk_iyi=()) -
         if gecerli.empty:
             continue
         en = gecerli.idxmin() if sutun in kucuk_iyi else gecerli.idxmax()
-        esit = gecerli[np.isclose(gecerli, gecerli[en], atol=5e-5)].index
+        esit = gecerli[np.isclose(gecerli, gecerli[en], atol=5e-6)].index
         for i in esit:
             df.loc[i, sutun] = "★ " + str(df.loc[i, sutun])
     return df
@@ -303,13 +304,13 @@ def karsilastirma_tablosu(sonuclar: list[dict], test: dict[str, dict] | None = N
     for s in sonuclar:
         r = {"Model": s["model_adi"], "Aile": s["aile"], "Öznitelik alt kümesi (n)": s["alt_kume"]}
         for m in METRIKLER:
-            r[METRIK_ADI[m] + " (ÇD)"] = f"{s['metrikler'][m]['ort']:.4f} ± {s['metrikler'][m]['std']:.4f}"
+            r[METRIK_ADI[m] + " (ÇD)"] = f"{s['metrikler'][m]['ort']:.5f} ± {s['metrikler'][m]['std']:.5f}"
             ortlar[METRIK_ADI[m]].append(s["metrikler"][m]["ort"] if s["aile"] != "kukla" else np.nan)
-        r["Eğitim PR-AUC"] = f"{s['egitim_pr_auc']['ort']:.4f}"
-        r["Fark (eğitim − ÇD)"] = f"{s['egitim_pr_auc']['ort'] - s['metrikler']['pr_auc']['ort']:+.4f}"
+        r["Eğitim PR-AUC"] = f"{s['egitim_pr_auc']['ort']:.5f}"
+        r["Fark (eğitim − ÇD)"] = f"{s['egitim_pr_auc']['ort'] - s['metrikler']['pr_auc']['ort']:+.5f}"
         t = test.get(s["anahtar"])
-        r["Test PR-AUC"] = f"{t['esik_0_5']['pr_auc']:.4f}" if t else "—"
-        r["Test F1"] = f"{t['esik_0_5']['f1']:.4f}" if t else "—"
+        r["Test PR-AUC"] = f"{t['esik_0_5']['pr_auc']:.5f}" if t else "—"
+        r["Test F1"] = f"{t['esik_0_5']['f1']:.5f}" if t else "—"
         r["Eğitim süresi (sn/katman)"] = f"{s['sure_sn']['egitim_katman_ort']:.1f}"
         satir.append(r)
     df = pd.DataFrame(satir)
@@ -342,12 +343,13 @@ def son_model_sec(sonuclar: list[dict]) -> dict:
 def test_degerlendir(sonuc: dict, veri: Veri, yapilandirma: str | None = None, kaydet: bool = True):
     yap = yapilandirma or sonuc["yapilandirma"]
     pipe = model_olustur(sonuc["model"], yap, sonuc["en_iyi_param"], sonuc["secim"], sonuc["k"])
+    sutun = oznitelik_seti(yap).tumu
     t0 = time.perf_counter()
-    pipe.fit(veri.X_egitim, veri.y_egitim)
+    pipe.fit(veri.X_egitim[sutun], veri.y_egitim)
     sure = time.perf_counter() - t0
-    p = pipe.predict_proba(veri.X_test)[:, 1]
+    p = pipe.predict_proba(veri.X_test[sutun])[:, 1]
     esik = sonuc["oof_esik"]["esik"]
-    anah = anahtar(sonuc["model"], yap, sonuc["secim"], sonuc["k"])
+    anah = anahtar(sonuc["model"], yap, sonuc["secim"], sonuc["k"], uye=sonuc["uye"])
     r = {"anahtar": anah, "uye": sonuc["uye"], "model": sonuc["model"], "model_adi": sonuc["model_adi"],
          "yapilandirma": yap, "secim": sonuc["secim"], "k": sonuc["k"], "params": sonuc["en_iyi_param"],
          "esik": esik, "egitim_suresi_sn": sure,

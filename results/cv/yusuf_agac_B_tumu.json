@@ -1,0 +1,363 @@
+{
+  "anahtar": "yusuf_agac_B_tumu",
+  "uye": "Yusuf",
+  "model": "agac",
+  "model_adi": "Karar ağacı",
+  "aile": "temel",
+  "yapilandirma": "B",
+  "secim": null,
+  "secim_yolu": "Tüm öznitelikler (ortak referans)",
+  "k": null,
+  "n_oznitelik": 68,
+  "alt_kume": "Tümü (68)",
+  "en_iyi_param": {
+    "model__class_weight": null,
+    "model__max_depth": 16,
+    "model__min_samples_leaf": 20
+  },
+  "alt_orneklem": 50000,
+  "metrikler": {
+    "pr_auc": {
+      "ort": 0.9995188328891347,
+      "std": 0.00011065345909689903,
+      "katmanlar": [
+        0.9995347619790899,
+        0.9994421198471498,
+        0.9993884202467557,
+        0.9995529795827229,
+        0.9996758827899553
+      ]
+    },
+    "roc_auc": {
+      "ort": 0.9996502115598421,
+      "std": 3.6882202522484985e-05,
+      "katmanlar": [
+        0.9996110220408124,
+        0.9996159859203684,
+        0.9996567012598786,
+        0.9996987134039168,
+        0.9996686351742341
+      ]
+    },
+    "f1": {
+      "ort": 0.9974874271834036,
+      "std": 0.0008509820964555988,
+      "katmanlar": [
+        0.996141879278158,
+        0.9982592477463476,
+        0.9976375505129003,
+        0.9981340962806319,
+        0.9972643620989804
+      ]
+    },
+    "duyarlilik": {
+      "ort": 0.9973139679865435,
+      "std": 0.0011743128886197523,
+      "katmanlar": [
+        0.995336690915874,
+        0.9983833861841697,
+        0.9977616116396195,
+        0.9978237890940745,
+        0.9972643620989804
+      ]
+    },
+    "kesinlik": {
+      "ort": 0.9976611980926275,
+      "std": 0.0006176049745164237,
+      "katmanlar": [
+        0.996948371426792,
+        0.9981351401752968,
+        0.9975135202337291,
+        0.9984445965283395,
+        0.9972643620989804
+      ]
+    }
+  },
+  "egitim_pr_auc": {
+    "ort": 0.9999884725267185,
+    "std": 1.9563483663857203e-06
+  },
+  "oof_esik": {
+    "esik": 0.0004329004329004329,
+    "kesinlik": 0.9783489722151228,
+    "duyarlilik": 0.9996518105849582
+  },
+  "sure_sn": {
+    "ayar": 33.86286379999365,
+    "egitim_katman_ort": 5.342094039992662,
+    "tahmin_katman_ort": 0.13306602000375278
+  },
+  "secilen_oznitelikler": null,
+  "izgara": [
+    {
+      "params": {
+        "model__class_weight": null,
+        "model__max_depth": 5,
+        "model__min_samples_leaf": 1
+      },
+      "ort": 0.994110956022418,
+      "std": 0.0014395576762684557
+    },
+    {
+      "params": {
+        "model__class_weight": null,
+        "model__max_depth": 5,
+        "model__min_samples_leaf": 20
+      },
+      "ort": 0.9957596739906623,
+      "std": 0.0006332527866626632
+    },
+    {
+      "params": {
+        "model__class_weight": null,
+        "model__max_depth": 5,
+        "model__min_samples_leaf": 100
+      },
+      "ort": 0.9969876783561927,
+      "std": 0.0007066103798490676
+    },
+    {
+      "params": {
+        "model__class_weight": null,
+        "model__max_depth": 8,
+        "model__min_samples_leaf": 1
+      },
+      "ort": 0.9958020586037672,
+      "std": 0.0007712989564459982
+    },
+    {
+      "params": {
+        "model__class_weight": null,
+        "model__max_depth": 8,
+        "model__min_samples_leaf": 20
+      },
+      "ort": 0.998938042358537,
+      "std": 0.0004721595079220634
+    },
+    {
+      "params": {
+        "model__class_weight": null,
+        "model__max_depth": 8,
+        "model__min_samples_leaf": 100
+      },
+      "ort": 0.9988643564537355,
+      "std": 0.0005046508725909325
+    },
+    {
+      "params": {
+        "model__class_weight": null,
+        "model__max_depth": 12,
+        "model__min_samples_leaf": 1
+      },
+      "ort": 0.9964076226576953,
+      "std": 0.0009050963725387289
+    },
+    {
+      "params": {
+        "model__class_weight": null,
+        "model__max_depth": 12,
+        "model__min_samples_leaf": 20
+      },
+      "ort": 0.99901058387204,
+      "std": 0.0006428519059423457
+    },
+    {
+      "params": {
+        "model__class_weight": null,
+        "model__max_depth": 12,
+        "model__min_samples_leaf": 100
+      },
+      "ort": 0.9988776623384963,
+      "std": 0.000642703888596116
+    },
+    {
+      "params": {
+        "model__class_weight": null,
+        "model__max_depth": 16,
+        "model__min_samples_leaf": 1
+      },
+      "ort": 0.9962290068847534,
+      "std": 0.0007427477729105192
+    },
+    {
+      "params": {
+        "model__class_weight": null,
+        "model__max_depth": 16,
+        "model__min_samples_leaf": 20
+      },
+      "ort": 0.9990109216291525,
+      "std": 0.0006427379461918095
+    },
+    {
+      "params": {
+        "model__class_weight": null,
+        "model__max_depth": 16,
+        "model__min_samples_leaf": 100
+      },
+      "ort": 0.9988776623384963,
+      "std": 0.000642703888596116
+    },
+    {
+      "params": {
+        "model__class_weight": null,
+        "model__max_depth": null,
+        "model__min_samples_leaf": 1
+      },
+      "ort": 0.9962290068847534,
+      "std": 0.0007427477729105192
+    },
+    {
+      "params": {
+        "model__class_weight": null,
+        "model__max_depth": null,
+        "model__min_samples_leaf": 20
+      },
+      "ort": 0.9990109216291525,
+      "std": 0.0006427379461918095
+    },
+    {
+      "params": {
+        "model__class_weight": null,
+        "model__max_depth": null,
+        "model__min_samples_leaf": 100
+      },
+      "ort": 0.9988776623384963,
+      "std": 0.000642703888596116
+    },
+    {
+      "params": {
+        "model__class_weight": "balanced",
+        "model__max_depth": 5,
+        "model__min_samples_leaf": 1
+      },
+      "ort": 0.9926794077176211,
+      "std": 0.002314750047302633
+    },
+    {
+      "params": {
+        "model__class_weight": "balanced",
+        "model__max_depth": 5,
+        "model__min_samples_leaf": 20
+      },
+      "ort": 0.9938983611533547,
+      "std": 0.0022404041618350194
+    },
+    {
+      "params": {
+        "model__class_weight": "balanced",
+        "model__max_depth": 5,
+        "model__min_samples_leaf": 100
+      },
+      "ort": 0.9963512266625993,
+      "std": 0.0005771483184587631
+    },
+    {
+      "params": {
+        "model__class_weight": "balanced",
+        "model__max_depth": 8,
+        "model__min_samples_leaf": 1
+      },
+      "ort": 0.9953953132297393,
+      "std": 0.0010683992136467358
+    },
+    {
+      "params": {
+        "model__class_weight": "balanced",
+        "model__max_depth": 8,
+        "model__min_samples_leaf": 20
+      },
+      "ort": 0.9987585783003119,
+      "std": 0.00047138236808416943
+    },
+    {
+      "params": {
+        "model__class_weight": "balanced",
+        "model__max_depth": 8,
+        "model__min_samples_leaf": 100
+      },
+      "ort": 0.9989027992137858,
+      "std": 0.0004885766878306233
+    },
+    {
+      "params": {
+        "model__class_weight": "balanced",
+        "model__max_depth": 12,
+        "model__min_samples_leaf": 1
+      },
+      "ort": 0.9958145976682744,
+      "std": 0.0008084448724039028
+    },
+    {
+      "params": {
+        "model__class_weight": "balanced",
+        "model__max_depth": 12,
+        "model__min_samples_leaf": 20
+      },
+      "ort": 0.9989583855479648,
+      "std": 0.0004574585663306328
+    },
+    {
+      "params": {
+        "model__class_weight": "balanced",
+        "model__max_depth": 12,
+        "model__min_samples_leaf": 100
+      },
+      "ort": 0.9989391170920576,
+      "std": 0.0005993490032406468
+    },
+    {
+      "params": {
+        "model__class_weight": "balanced",
+        "model__max_depth": 16,
+        "model__min_samples_leaf": 1
+      },
+      "ort": 0.9958011780149848,
+      "std": 0.0005717870694531161
+    },
+    {
+      "params": {
+        "model__class_weight": "balanced",
+        "model__max_depth": 16,
+        "model__min_samples_leaf": 20
+      },
+      "ort": 0.9989898235033904,
+      "std": 0.00037592221937061146
+    },
+    {
+      "params": {
+        "model__class_weight": "balanced",
+        "model__max_depth": 16,
+        "model__min_samples_leaf": 100
+      },
+      "ort": 0.9989391170920576,
+      "std": 0.0005993490032406468
+    },
+    {
+      "params": {
+        "model__class_weight": "balanced",
+        "model__max_depth": null,
+        "model__min_samples_leaf": 1
+      },
+      "ort": 0.9958280142573679,
+      "std": 0.0005888849688237846
+    },
+    {
+      "params": {
+        "model__class_weight": "balanced",
+        "model__max_depth": null,
+        "model__min_samples_leaf": 20
+      },
+      "ort": 0.9989898235033904,
+      "std": 0.00037592221937061146
+    },
+    {
+      "params": {
+        "model__class_weight": "balanced",
+        "model__max_depth": null,
+        "model__min_samples_leaf": 100
+      },
+      "ort": 0.9989391170920576,
+      "std": 0.0005993490032406468
+    }
+  ]
+}

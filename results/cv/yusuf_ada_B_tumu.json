@@ -1,0 +1,140 @@
+{
+  "anahtar": "yusuf_ada_B_tumu",
+  "uye": "Yusuf",
+  "model": "ada",
+  "model_adi": "AdaBoost",
+  "aile": "topluluk",
+  "yapilandirma": "B",
+  "secim": null,
+  "secim_yolu": "Tüm öznitelikler (ortak referans)",
+  "k": null,
+  "n_oznitelik": 68,
+  "alt_kume": "Tümü (68)",
+  "en_iyi_param": {
+    "model__estimator__max_depth": 3,
+    "model__learning_rate": 1.0
+  },
+  "alt_orneklem": 30000,
+  "metrikler": {
+    "pr_auc": {
+      "ort": 0.9999998599470417,
+      "std": 1.6536183738205356e-07,
+      "katmanlar": [
+        0.9999999961342045,
+        1.0,
+        0.9999996922479517,
+        0.9999999420634975,
+        0.9999996692895543
+      ]
+    },
+    "roc_auc": {
+      "ort": 0.9999998951060043,
+      "std": 1.2392248656211738e-07,
+      "katmanlar": [
+        0.9999999971182122,
+        1.0,
+        0.9999997694569727,
+        0.9999999567731824,
+        0.9999997521816544
+      ]
+    },
+    "f1": {
+      "ort": 0.9999440373912412,
+      "std": 2.6013583718012148e-05,
+      "katmanlar": [
+        0.9999689103062335,
+        0.9999378186792688,
+        0.9999067251189254,
+        0.9999689103062335,
+        0.999937822545545
+      ]
+    },
+    "duyarlilik": {
+      "ort": 0.9998880821282992,
+      "std": 5.2020928756088285e-05,
+      "katmanlar": [
+        0.999937822545545,
+        0.99987564509109,
+        0.9998134676366349,
+        0.999937822545545,
+        0.9998756528226809
+      ]
+    },
+    "kesinlik": {
+      "ort": 1.0,
+      "std": 0.0,
+      "katmanlar": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "egitim_pr_auc": {
+    "ort": 1.0,
+    "std": 0.0
+  },
+  "oof_esik": {
+    "esik": 0.3013716039215009,
+    "kesinlik": 0.9500047254512806,
+    "duyarlilik": 1.0
+  },
+  "sure_sn": {
+    "ayar": 64.9095974000229,
+    "egitim_katman_ort": 129.92380702001392,
+    "tahmin_katman_ort": 1.7656954399892129
+  },
+  "secilen_oznitelikler": null,
+  "izgara": [
+    {
+      "params": {
+        "model__estimator__max_depth": 1,
+        "model__learning_rate": 0.5
+      },
+      "ort": 0.9999938362380494,
+      "std": 5.364666852805308e-06
+    },
+    {
+      "params": {
+        "model__estimator__max_depth": 1,
+        "model__learning_rate": 1.0
+      },
+      "ort": 0.9999986681650963,
+      "std": 1.6857948923367438e-06
+    },
+    {
+      "params": {
+        "model__estimator__max_depth": 2,
+        "model__learning_rate": 0.5
+      },
+      "ort": 0.9999989144931577,
+      "std": 1.7991488519756495e-06
+    },
+    {
+      "params": {
+        "model__estimator__max_depth": 2,
+        "model__learning_rate": 1.0
+      },
+      "ort": 0.9999995151530413,
+      "std": 8.954932955698334e-07
+    },
+    {
+      "params": {
+        "model__estimator__max_depth": 3,
+        "model__learning_rate": 0.5
+      },
+      "ort": 0.9999996662634523,
+      "std": 6.67473095550264e-07
+    },
+    {
+      "params": {
+        "model__estimator__max_depth": 3,
+        "model__learning_rate": 1.0
+      },
+      "ort": 0.9999998176074474,
+      "std": 3.6478510514470484e-07
+    }
+  ]
+}

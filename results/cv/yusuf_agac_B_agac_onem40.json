@@ -1,0 +1,574 @@
+{
+  "anahtar": "yusuf_agac_B_agac_onem40",
+  "uye": "Yusuf",
+  "model": "agac",
+  "model_adi": "Karar ağacı",
+  "aile": "temel",
+  "yapilandirma": "B",
+  "secim": "agac_onem",
+  "secim_yolu": "Gömülü: Extra Trees önemi (SelectFromModel)",
+  "k": 40,
+  "n_oznitelik": 40,
+  "alt_kume": "Ağaç önemi (40)",
+  "en_iyi_param": {
+    "model__class_weight": "balanced",
+    "model__max_depth": 12,
+    "model__min_samples_leaf": 20
+  },
+  "alt_orneklem": 50000,
+  "metrikler": {
+    "pr_auc": {
+      "ort": 0.9991713656251532,
+      "std": 0.00046155251976734164,
+      "katmanlar": [
+        0.9984395721339391,
+        0.9990557185647228,
+        0.9992877465949603,
+        0.9994309275638397,
+        0.9996428632683041
+      ]
+    },
+    "roc_auc": {
+      "ort": 0.9991791382649152,
+      "std": 0.0007615202396645318,
+      "katmanlar": [
+        0.9978258135500327,
+        0.9993764156926859,
+        0.9995217356081383,
+        0.9995632492028802,
+        0.9996084772708389
+      ]
+    },
+    "f1": {
+      "ort": 0.9973142626792949,
+      "std": 0.0007905218651007344,
+      "katmanlar": [
+        0.995985685389762,
+        0.9977934549522951,
+        0.997450882864959,
+        0.998011434253045,
+        0.9973298559364133
+      ]
+    },
+    "duyarlilik": {
+      "ort": 0.9975626615680226,
+      "std": 0.0014827877006751457,
+      "katmanlar": [
+        0.9950258036435988,
+        0.9981346763663496,
+        0.9975129018217994,
+        0.9985699185475346,
+        0.9985700074608307
+      ]
+    },
+    "kesinlik": {
+      "ort": 0.9970670229038525,
+      "std": 0.0005841719747634134,
+      "katmanlar": [
+        0.9969474208821331,
+        0.997452466757798,
+        0.9973888716195213,
+        0.9974535743121545,
+        0.9960927809476556
+      ]
+    }
+  },
+  "egitim_pr_auc": {
+    "ort": 0.9998702685370416,
+    "std": 5.423989490609165e-05
+  },
+  "oof_esik": {
+    "esik": 0.009641406139385147,
+    "kesinlik": 0.9877566072526122,
+    "duyarlilik": 0.9992290091524075
+  },
+  "sure_sn": {
+    "ayar": 202.75313100000494,
+    "egitim_katman_ort": 72.78850258000311,
+    "tahmin_katman_ort": 0.1321728000009898
+  },
+  "secilen_oznitelikler": [
+    [
+      "URLLength",
+      "DomainLength",
+      "NoOfSubDomain",
+      "NoOfLettersInURL",
+      "NoOfDegitsInURL",
+      "NoOfEqualsInURL",
+      "NoOfQMarkInURL",
+      "NoOfOtherSpecialCharsInURL",
+      "LineOfCode",
+      "LargestLineLength",
+      "NoOfiFrame",
+      "NoOfImage",
+      "NoOfCSS",
+      "NoOfJS",
+      "NoOfSelfRef",
+      "NoOfEmptyRef",
+      "NoOfExternalRef",
+      "CharContinuationRate",
+      "LetterRatioInURL",
+      "DegitRatioInURL",
+      "SpacialCharRatioInURL",
+      "DomainTitleMatchScore",
+      "URLTitleMatchScore",
+      "IsHTTPS",
+      "HasTitle",
+      "HasFavicon",
+      "Robots",
+      "IsResponsive",
+      "HasDescription",
+      "HasSocialNet",
+      "HasSubmitButton",
+      "HasHiddenFields",
+      "Bank",
+      "Pay",
+      "HasCopyrightInfo",
+      "TLD_app",
+      "TLD_com",
+      "TLD_dev",
+      "TLD_org",
+      "TLD_uk"
+    ],
+    [
+      "URLLength",
+      "DomainLength",
+      "TLDLength",
+      "NoOfSubDomain",
+      "NoOfLettersInURL",
+      "NoOfDegitsInURL",
+      "NoOfEqualsInURL",
+      "NoOfQMarkInURL",
+      "NoOfOtherSpecialCharsInURL",
+      "LineOfCode",
+      "LargestLineLength",
+      "NoOfiFrame",
+      "NoOfImage",
+      "NoOfCSS",
+      "NoOfJS",
+      "NoOfSelfRef",
+      "NoOfEmptyRef",
+      "NoOfExternalRef",
+      "CharContinuationRate",
+      "LetterRatioInURL",
+      "DegitRatioInURL",
+      "SpacialCharRatioInURL",
+      "DomainTitleMatchScore",
+      "URLTitleMatchScore",
+      "IsHTTPS",
+      "HasTitle",
+      "HasFavicon",
+      "Robots",
+      "IsResponsive",
+      "HasDescription",
+      "HasSocialNet",
+      "HasSubmitButton",
+      "HasHiddenFields",
+      "Pay",
+      "HasCopyrightInfo",
+      "TLD_app",
+      "TLD_com",
+      "TLD_org",
+      "TLD_uk",
+      "TLD_infrequent_sklearn"
+    ],
+    [
+      "URLLength",
+      "DomainLength",
+      "TLDLength",
+      "NoOfSubDomain",
+      "NoOfLettersInURL",
+      "NoOfDegitsInURL",
+      "NoOfQMarkInURL",
+      "NoOfOtherSpecialCharsInURL",
+      "LineOfCode",
+      "LargestLineLength",
+      "NoOfiFrame",
+      "NoOfImage",
+      "NoOfCSS",
+      "NoOfJS",
+      "NoOfSelfRef",
+      "NoOfEmptyRef",
+      "NoOfExternalRef",
+      "CharContinuationRate",
+      "LetterRatioInURL",
+      "DegitRatioInURL",
+      "SpacialCharRatioInURL",
+      "DomainTitleMatchScore",
+      "URLTitleMatchScore",
+      "IsHTTPS",
+      "HasTitle",
+      "HasFavicon",
+      "Robots",
+      "IsResponsive",
+      "HasDescription",
+      "HasSocialNet",
+      "HasSubmitButton",
+      "HasHiddenFields",
+      "HasPasswordField",
+      "Bank",
+      "Pay",
+      "HasCopyrightInfo",
+      "TLD_app",
+      "TLD_com",
+      "TLD_org",
+      "TLD_uk"
+    ],
+    [
+      "URLLength",
+      "DomainLength",
+      "TLDLength",
+      "NoOfSubDomain",
+      "NoOfLettersInURL",
+      "NoOfDegitsInURL",
+      "NoOfQMarkInURL",
+      "NoOfOtherSpecialCharsInURL",
+      "LineOfCode",
+      "LargestLineLength",
+      "NoOfiFrame",
+      "NoOfImage",
+      "NoOfCSS",
+      "NoOfJS",
+      "NoOfSelfRef",
+      "NoOfEmptyRef",
+      "NoOfExternalRef",
+      "CharContinuationRate",
+      "LetterRatioInURL",
+      "DegitRatioInURL",
+      "SpacialCharRatioInURL",
+      "DomainTitleMatchScore",
+      "URLTitleMatchScore",
+      "IsHTTPS",
+      "HasTitle",
+      "HasFavicon",
+      "Robots",
+      "IsResponsive",
+      "HasDescription",
+      "HasSocialNet",
+      "HasSubmitButton",
+      "HasHiddenFields",
+      "HasPasswordField",
+      "Pay",
+      "HasCopyrightInfo",
+      "TLD_app",
+      "TLD_com",
+      "TLD_dev",
+      "TLD_org",
+      "TLD_uk"
+    ],
+    [
+      "URLLength",
+      "DomainLength",
+      "TLDLength",
+      "NoOfSubDomain",
+      "NoOfLettersInURL",
+      "NoOfDegitsInURL",
+      "NoOfQMarkInURL",
+      "NoOfOtherSpecialCharsInURL",
+      "LineOfCode",
+      "LargestLineLength",
+      "NoOfiFrame",
+      "NoOfImage",
+      "NoOfCSS",
+      "NoOfJS",
+      "NoOfSelfRef",
+      "NoOfEmptyRef",
+      "NoOfExternalRef",
+      "CharContinuationRate",
+      "LetterRatioInURL",
+      "DegitRatioInURL",
+      "SpacialCharRatioInURL",
+      "DomainTitleMatchScore",
+      "URLTitleMatchScore",
+      "IsHTTPS",
+      "HasTitle",
+      "HasFavicon",
+      "Robots",
+      "IsResponsive",
+      "HasDescription",
+      "HasSocialNet",
+      "HasSubmitButton",
+      "HasHiddenFields",
+      "HasPasswordField",
+      "Bank",
+      "Pay",
+      "HasCopyrightInfo",
+      "TLD_app",
+      "TLD_com",
+      "TLD_org",
+      "TLD_uk"
+    ]
+  ],
+  "izgara": [
+    {
+      "params": {
+        "model__class_weight": null,
+        "model__max_depth": 5,
+        "model__min_samples_leaf": 1
+      },
+      "ort": 0.9942009866145638,
+      "std": 0.0017796141508908544
+    },
+    {
+      "params": {
+        "model__class_weight": null,
+        "model__max_depth": 5,
+        "model__min_samples_leaf": 20
+      },
+      "ort": 0.9957602283230917,
+      "std": 0.0006350827737356237
+    },
+    {
+      "params": {
+        "model__class_weight": null,
+        "model__max_depth": 5,
+        "model__min_samples_leaf": 100
+      },
+      "ort": 0.9969609780804785,
+      "std": 0.0006771565161817483
+    },
+    {
+      "params": {
+        "model__class_weight": null,
+        "model__max_depth": 8,
+        "model__min_samples_leaf": 1
+      },
+      "ort": 0.9963723873348492,
+      "std": 0.0012016112110430966
+    },
+    {
+      "params": {
+        "model__class_weight": null,
+        "model__max_depth": 8,
+        "model__min_samples_leaf": 20
+      },
+      "ort": 0.9990064273846995,
+      "std": 0.00044343555116253466
+    },
+    {
+      "params": {
+        "model__class_weight": null,
+        "model__max_depth": 8,
+        "model__min_samples_leaf": 100
+      },
+      "ort": 0.9988644379394236,
+      "std": 0.0005048993148446867
+    },
+    {
+      "params": {
+        "model__class_weight": null,
+        "model__max_depth": 12,
+        "model__min_samples_leaf": 1
+      },
+      "ort": 0.9967165061269231,
+      "std": 0.001033699300951163
+    },
+    {
+      "params": {
+        "model__class_weight": null,
+        "model__max_depth": 12,
+        "model__min_samples_leaf": 20
+      },
+      "ort": 0.9990342543423141,
+      "std": 0.0006636488431615689
+    },
+    {
+      "params": {
+        "model__class_weight": null,
+        "model__max_depth": 12,
+        "model__min_samples_leaf": 100
+      },
+      "ort": 0.9988542855342756,
+      "std": 0.0006155810807355768
+    },
+    {
+      "params": {
+        "model__class_weight": null,
+        "model__max_depth": 16,
+        "model__min_samples_leaf": 1
+      },
+      "ort": 0.9964946606465714,
+      "std": 0.0007135660049340243
+    },
+    {
+      "params": {
+        "model__class_weight": null,
+        "model__max_depth": 16,
+        "model__min_samples_leaf": 20
+      },
+      "ort": 0.999053233070532,
+      "std": 0.0005434334360544905
+    },
+    {
+      "params": {
+        "model__class_weight": null,
+        "model__max_depth": 16,
+        "model__min_samples_leaf": 100
+      },
+      "ort": 0.9988542855342756,
+      "std": 0.0006155810807355768
+    },
+    {
+      "params": {
+        "model__class_weight": null,
+        "model__max_depth": null,
+        "model__min_samples_leaf": 1
+      },
+      "ort": 0.9964946606465714,
+      "std": 0.0007135660049340243
+    },
+    {
+      "params": {
+        "model__class_weight": null,
+        "model__max_depth": null,
+        "model__min_samples_leaf": 20
+      },
+      "ort": 0.999053233070532,
+      "std": 0.0005434334360544905
+    },
+    {
+      "params": {
+        "model__class_weight": null,
+        "model__max_depth": null,
+        "model__min_samples_leaf": 100
+      },
+      "ort": 0.9988542855342756,
+      "std": 0.0006155810807355768
+    },
+    {
+      "params": {
+        "model__class_weight": "balanced",
+        "model__max_depth": 5,
+        "model__min_samples_leaf": 1
+      },
+      "ort": 0.9929171846779988,
+      "std": 0.002382555202768759
+    },
+    {
+      "params": {
+        "model__class_weight": "balanced",
+        "model__max_depth": 5,
+        "model__min_samples_leaf": 20
+      },
+      "ort": 0.9938207950215414,
+      "std": 0.002248204570286579
+    },
+    {
+      "params": {
+        "model__class_weight": "balanced",
+        "model__max_depth": 5,
+        "model__min_samples_leaf": 100
+      },
+      "ort": 0.9963265440169128,
+      "std": 0.0005984030501993832
+    },
+    {
+      "params": {
+        "model__class_weight": "balanced",
+        "model__max_depth": 8,
+        "model__min_samples_leaf": 1
+      },
+      "ort": 0.9962079295305994,
+      "std": 0.0012450033036826467
+    },
+    {
+      "params": {
+        "model__class_weight": "balanced",
+        "model__max_depth": 8,
+        "model__min_samples_leaf": 20
+      },
+      "ort": 0.9987586863179019,
+      "std": 0.00047091156561487624
+    },
+    {
+      "params": {
+        "model__class_weight": "balanced",
+        "model__max_depth": 8,
+        "model__min_samples_leaf": 100
+      },
+      "ort": 0.998902270733246,
+      "std": 0.0004887231605331048
+    },
+    {
+      "params": {
+        "model__class_weight": "balanced",
+        "model__max_depth": 12,
+        "model__min_samples_leaf": 1
+      },
+      "ort": 0.9961243942416089,
+      "std": 0.00046792806783002875
+    },
+    {
+      "params": {
+        "model__class_weight": "balanced",
+        "model__max_depth": 12,
+        "model__min_samples_leaf": 20
+      },
+      "ort": 0.999062763681113,
+      "std": 0.00038892143234896595
+    },
+    {
+      "params": {
+        "model__class_weight": "balanced",
+        "model__max_depth": 12,
+        "model__min_samples_leaf": 100
+      },
+      "ort": 0.9989186257406338,
+      "std": 0.0006362724412089983
+    },
+    {
+      "params": {
+        "model__class_weight": "balanced",
+        "model__max_depth": 16,
+        "model__min_samples_leaf": 1
+      },
+      "ort": 0.9961413253349918,
+      "std": 0.00063105403903404
+    },
+    {
+      "params": {
+        "model__class_weight": "balanced",
+        "model__max_depth": 16,
+        "model__min_samples_leaf": 20
+      },
+      "ort": 0.9989524786417542,
+      "std": 0.0004921430947371016
+    },
+    {
+      "params": {
+        "model__class_weight": "balanced",
+        "model__max_depth": 16,
+        "model__min_samples_leaf": 100
+      },
+      "ort": 0.9989186257406338,
+      "std": 0.0006362724412089983
+    },
+    {
+      "params": {
+        "model__class_weight": "balanced",
+        "model__max_depth": null,
+        "model__min_samples_leaf": 1
+      },
+      "ort": 0.9961413253349918,
+      "std": 0.00063105403903404
+    },
+    {
+      "params": {
+        "model__class_weight": "balanced",
+        "model__max_depth": null,
+        "model__min_samples_leaf": 20
+      },
+      "ort": 0.9989524786417542,
+      "std": 0.0004921430947371016
+    },
+    {
+      "params": {
+        "model__class_weight": "balanced",
+        "model__max_depth": null,
+        "model__min_samples_leaf": 100
+      },
+      "ort": 0.9989186257406338,
+      "std": 0.0006362724412089983
+    }
+  ]
+}

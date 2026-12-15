@@ -1,0 +1,367 @@
+{
+  "anahtar": "yusuf_knn_B_agac_onem40",
+  "uye": "Yusuf",
+  "model": "knn",
+  "model_adi": "k-NN",
+  "aile": "temel",
+  "yapilandirma": "B",
+  "secim": "agac_onem",
+  "secim_yolu": "Gömülü: Extra Trees önemi (SelectFromModel)",
+  "k": 40,
+  "n_oznitelik": 40,
+  "alt_kume": "Ağaç önemi (40)",
+  "en_iyi_param": {
+    "model__n_neighbors": 61,
+    "model__weights": "distance"
+  },
+  "alt_orneklem": 30000,
+  "metrikler": {
+    "pr_auc": {
+      "ort": 0.9999483966218976,
+      "std": 2.8082279481526402e-05,
+      "katmanlar": [
+        0.9999255640445425,
+        0.9999912060251026,
+        0.9999502097406299,
+        0.9999207714695405,
+        0.9999542318296726
+      ]
+    },
+    "roc_auc": {
+      "ort": 0.9999552224056487,
+      "std": 2.526992890926949e-05,
+      "katmanlar": [
+        0.9999340992756547,
+        0.9999934007058444,
+        0.9999575800829822,
+        0.9999304077054304,
+        0.9999606242583315
+      ]
+    },
+    "f1": {
+      "ort": 0.9985747851644206,
+      "std": 0.00030851921514163817,
+      "katmanlar": [
+        0.999066641777114,
+        0.9985687616677038,
+        0.9982571890949832,
+        0.998599657694103,
+        0.9983816755881987
+      ]
+    },
+    "duyarlilik": {
+      "ort": 0.9976372907497097,
+      "std": 0.00045048325084897224,
+      "katmanlar": [
+        0.9983212087297146,
+        0.9977616116396195,
+        0.9972020145495244,
+        0.9976372567307095,
+        0.9972643620989804
+      ]
+    },
+    "kesinlik": {
+      "ort": 0.999514083869472,
+      "std": 0.00019405663887508108,
+      "katmanlar": [
+        0.9998131888660564,
+        0.999377218658529,
+        0.9993145990404386,
+        0.9995639172688762,
+        0.9995014955134596
+      ]
+    }
+  },
+  "egitim_pr_auc": {
+    "ort": 1.0,
+    "std": 0.0
+  },
+  "oof_esik": {
+    "esik": 1.5960759754440006e-08,
+    "kesinlik": 0.9715107287840712,
+    "duyarlilik": 0.9999253879824911
+  },
+  "sure_sn": {
+    "ayar": 18.47070099998382,
+    "egitim_katman_ort": 69.85855138000333,
+    "tahmin_katman_ort": 20.76284435999696
+  },
+  "secilen_oznitelikler": [
+    [
+      "URLLength",
+      "DomainLength",
+      "NoOfSubDomain",
+      "NoOfLettersInURL",
+      "NoOfDegitsInURL",
+      "NoOfEqualsInURL",
+      "NoOfQMarkInURL",
+      "NoOfOtherSpecialCharsInURL",
+      "LineOfCode",
+      "LargestLineLength",
+      "NoOfiFrame",
+      "NoOfImage",
+      "NoOfCSS",
+      "NoOfJS",
+      "NoOfSelfRef",
+      "NoOfEmptyRef",
+      "NoOfExternalRef",
+      "CharContinuationRate",
+      "LetterRatioInURL",
+      "DegitRatioInURL",
+      "SpacialCharRatioInURL",
+      "DomainTitleMatchScore",
+      "URLTitleMatchScore",
+      "IsHTTPS",
+      "HasTitle",
+      "HasFavicon",
+      "Robots",
+      "IsResponsive",
+      "HasDescription",
+      "HasSocialNet",
+      "HasSubmitButton",
+      "HasHiddenFields",
+      "Bank",
+      "Pay",
+      "HasCopyrightInfo",
+      "TLD_app",
+      "TLD_com",
+      "TLD_dev",
+      "TLD_org",
+      "TLD_uk"
+    ],
+    [
+      "URLLength",
+      "DomainLength",
+      "TLDLength",
+      "NoOfSubDomain",
+      "NoOfLettersInURL",
+      "NoOfDegitsInURL",
+      "NoOfEqualsInURL",
+      "NoOfQMarkInURL",
+      "NoOfOtherSpecialCharsInURL",
+      "LineOfCode",
+      "LargestLineLength",
+      "NoOfiFrame",
+      "NoOfImage",
+      "NoOfCSS",
+      "NoOfJS",
+      "NoOfSelfRef",
+      "NoOfEmptyRef",
+      "NoOfExternalRef",
+      "CharContinuationRate",
+      "LetterRatioInURL",
+      "DegitRatioInURL",
+      "SpacialCharRatioInURL",
+      "DomainTitleMatchScore",
+      "URLTitleMatchScore",
+      "IsHTTPS",
+      "HasTitle",
+      "HasFavicon",
+      "Robots",
+      "IsResponsive",
+      "HasDescription",
+      "HasSocialNet",
+      "HasSubmitButton",
+      "HasHiddenFields",
+      "Pay",
+      "HasCopyrightInfo",
+      "TLD_app",
+      "TLD_com",
+      "TLD_org",
+      "TLD_uk",
+      "TLD_infrequent_sklearn"
+    ],
+    [
+      "URLLength",
+      "DomainLength",
+      "TLDLength",
+      "NoOfSubDomain",
+      "NoOfLettersInURL",
+      "NoOfDegitsInURL",
+      "NoOfQMarkInURL",
+      "NoOfOtherSpecialCharsInURL",
+      "LineOfCode",
+      "LargestLineLength",
+      "NoOfiFrame",
+      "NoOfImage",
+      "NoOfCSS",
+      "NoOfJS",
+      "NoOfSelfRef",
+      "NoOfEmptyRef",
+      "NoOfExternalRef",
+      "CharContinuationRate",
+      "LetterRatioInURL",
+      "DegitRatioInURL",
+      "SpacialCharRatioInURL",
+      "DomainTitleMatchScore",
+      "URLTitleMatchScore",
+      "IsHTTPS",
+      "HasTitle",
+      "HasFavicon",
+      "Robots",
+      "IsResponsive",
+      "HasDescription",
+      "HasSocialNet",
+      "HasSubmitButton",
+      "HasHiddenFields",
+      "HasPasswordField",
+      "Bank",
+      "Pay",
+      "HasCopyrightInfo",
+      "TLD_app",
+      "TLD_com",
+      "TLD_org",
+      "TLD_uk"
+    ],
+    [
+      "URLLength",
+      "DomainLength",
+      "TLDLength",
+      "NoOfSubDomain",
+      "NoOfLettersInURL",
+      "NoOfDegitsInURL",
+      "NoOfQMarkInURL",
+      "NoOfOtherSpecialCharsInURL",
+      "LineOfCode",
+      "LargestLineLength",
+      "NoOfiFrame",
+      "NoOfImage",
+      "NoOfCSS",
+      "NoOfJS",
+      "NoOfSelfRef",
+      "NoOfEmptyRef",
+      "NoOfExternalRef",
+      "CharContinuationRate",
+      "LetterRatioInURL",
+      "DegitRatioInURL",
+      "SpacialCharRatioInURL",
+      "DomainTitleMatchScore",
+      "URLTitleMatchScore",
+      "IsHTTPS",
+      "HasTitle",
+      "HasFavicon",
+      "Robots",
+      "IsResponsive",
+      "HasDescription",
+      "HasSocialNet",
+      "HasSubmitButton",
+      "HasHiddenFields",
+      "HasPasswordField",
+      "Pay",
+      "HasCopyrightInfo",
+      "TLD_app",
+      "TLD_com",
+      "TLD_dev",
+      "TLD_org",
+      "TLD_uk"
+    ],
+    [
+      "URLLength",
+      "DomainLength",
+      "TLDLength",
+      "NoOfSubDomain",
+      "NoOfLettersInURL",
+      "NoOfDegitsInURL",
+      "NoOfQMarkInURL",
+      "NoOfOtherSpecialCharsInURL",
+      "LineOfCode",
+      "LargestLineLength",
+      "NoOfiFrame",
+      "NoOfImage",
+      "NoOfCSS",
+      "NoOfJS",
+      "NoOfSelfRef",
+      "NoOfEmptyRef",
+      "NoOfExternalRef",
+      "CharContinuationRate",
+      "LetterRatioInURL",
+      "DegitRatioInURL",
+      "SpacialCharRatioInURL",
+      "DomainTitleMatchScore",
+      "URLTitleMatchScore",
+      "IsHTTPS",
+      "HasTitle",
+      "HasFavicon",
+      "Robots",
+      "IsResponsive",
+      "HasDescription",
+      "HasSocialNet",
+      "HasSubmitButton",
+      "HasHiddenFields",
+      "HasPasswordField",
+      "Bank",
+      "Pay",
+      "HasCopyrightInfo",
+      "TLD_app",
+      "TLD_com",
+      "TLD_org",
+      "TLD_uk"
+    ]
+  ],
+  "izgara": [
+    {
+      "params": {
+        "model__n_neighbors": 5,
+        "model__weights": "uniform"
+      },
+      "ort": 0.9995929087202615,
+      "std": 0.0001703246391619678
+    },
+    {
+      "params": {
+        "model__n_neighbors": 5,
+        "model__weights": "distance"
+      },
+      "ort": 0.9995949749358128,
+      "std": 0.00016932116293854078
+    },
+    {
+      "params": {
+        "model__n_neighbors": 15,
+        "model__weights": "uniform"
+      },
+      "ort": 0.9997662170318822,
+      "std": 0.0002006771928800199
+    },
+    {
+      "params": {
+        "model__n_neighbors": 15,
+        "model__weights": "distance"
+      },
+      "ort": 0.9997697338741235,
+      "std": 0.00020116250232742828
+    },
+    {
+      "params": {
+        "model__n_neighbors": 31,
+        "model__weights": "uniform"
+      },
+      "ort": 0.9998493041187008,
+      "std": 0.00010986496193511865
+    },
+    {
+      "params": {
+        "model__n_neighbors": 31,
+        "model__weights": "distance"
+      },
+      "ort": 0.9998535901968653,
+      "std": 0.00011095496565453808
+    },
+    {
+      "params": {
+        "model__n_neighbors": 61,
+        "model__weights": "uniform"
+      },
+      "ort": 0.9998849235199547,
+      "std": 9.982760358059549e-05
+    },
+    {
+      "params": {
+        "model__n_neighbors": 61,
+        "model__weights": "distance"
+      },
+      "ort": 0.9998902779256946,
+      "std": 0.00010203609931453272
+    }
+  ]
+}

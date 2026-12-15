@@ -1,0 +1,88 @@
+{
+  "anahtar": "yusuf_temel_B_tumu",
+  "uye": "Yusuf",
+  "model": "temel",
+  "model_adi": "Kukla (çoğunluk)",
+  "aile": "kukla",
+  "yapilandirma": "B",
+  "secim": null,
+  "secim_yolu": "Tüm öznitelikler (ortak referans)",
+  "k": null,
+  "n_oznitelik": 68,
+  "alt_kume": "Tümü (68)",
+  "en_iyi_param": {},
+  "alt_orneklem": null,
+  "metrikler": {
+    "pr_auc": {
+      "ort": 0.42707226912854973,
+      "std": 6.803569601659223e-06,
+      "katmanlar": [
+        0.42706922647972595,
+        0.42706922647972595,
+        0.42706922647972595,
+        0.42706922647972595,
+        0.4270844397238449
+      ]
+    },
+    "roc_auc": {
+      "ort": 0.5,
+      "std": 0.0,
+      "katmanlar": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "f1": {
+      "ort": 0.0,
+      "std": 0.0,
+      "katmanlar": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "duyarlilik": {
+      "ort": 0.0,
+      "std": 0.0,
+      "katmanlar": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "kesinlik": {
+      "ort": 0.0,
+      "std": 0.0,
+      "katmanlar": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "egitim_pr_auc": {
+    "ort": 0.42774,
+    "std": 0.0019269146322554132
+  },
+  "oof_esik": {
+    "esik": 0.0,
+    "kesinlik": 0.4270722691931852,
+    "duyarlilik": 1.0
+  },
+  "sure_sn": {
+    "ayar": 4.00003045797348e-07,
+    "egitim_katman_ort": 0.5964678600023035,
+    "tahmin_katman_ort": 0.12675163999665529
+  },
+  "secilen_oznitelikler": null,
+  "izgara": []
+}

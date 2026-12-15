@@ -1,0 +1,351 @@
+{
+  "anahtar": "yusuf_ada_B_agac_onem40",
+  "uye": "Yusuf",
+  "model": "ada",
+  "model_adi": "AdaBoost",
+  "aile": "topluluk",
+  "yapilandirma": "B",
+  "secim": "agac_onem",
+  "secim_yolu": "Gömülü: Extra Trees önemi (SelectFromModel)",
+  "k": 40,
+  "n_oznitelik": 40,
+  "alt_kume": "Ağaç önemi (40)",
+  "en_iyi_param": {
+    "model__estimator__max_depth": 3,
+    "model__learning_rate": 0.5
+  },
+  "alt_orneklem": 30000,
+  "metrikler": {
+    "pr_auc": {
+      "ort": 0.9999997633226778,
+      "std": 3.4754564571081776e-07,
+      "katmanlar": [
+        0.9999999073533925,
+        0.9999999768097926,
+        0.9999999034247612,
+        0.9999998842348642,
+        0.9999991447905785
+      ]
+    },
+    "roc_auc": {
+      "ort": 0.9999998224898601,
+      "std": 2.613096963218402e-07,
+      "katmanlar": [
+        0.9999999308370918,
+        0.999999982709273,
+        0.999999927955304,
+        0.9999999135463649,
+        0.9999993574012667
+      ]
+    },
+    "f1": {
+      "ort": 0.9999191637029456,
+      "std": 4.7153424582764875e-05,
+      "katmanlar": [
+        0.9999689103062335,
+        0.9999067309187004,
+        0.9998756296250233,
+        0.9999689103062335,
+        0.9998756373585375
+      ]
+    },
+    "duyarlilik": {
+      "ort": 0.9998507772019444,
+      "std": 9.429270022941411e-05,
+      "katmanlar": [
+        0.999937822545545,
+        0.99987564509109,
+        0.9997512901821799,
+        0.999937822545545,
+        0.9997513056453619
+      ]
+    },
+    "kesinlik": {
+      "ort": 0.9999875637358538,
+      "std": 2.780833201714222e-05,
+      "katmanlar": [
+        1.0,
+        0.9999378186792688,
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "egitim_pr_auc": {
+    "ort": 1.0,
+    "std": 0.0
+  },
+  "oof_esik": {
+    "esik": 0.27500688607865986,
+    "kesinlik": 0.9500047254512806,
+    "duyarlilik": 1.0
+  },
+  "sure_sn": {
+    "ayar": 39.510564100026386,
+    "egitim_katman_ort": 115.81010207999498,
+    "tahmin_katman_ort": 0.8243753999937325
+  },
+  "secilen_oznitelikler": [
+    [
+      "URLLength",
+      "DomainLength",
+      "NoOfSubDomain",
+      "NoOfLettersInURL",
+      "NoOfDegitsInURL",
+      "NoOfEqualsInURL",
+      "NoOfQMarkInURL",
+      "NoOfOtherSpecialCharsInURL",
+      "LineOfCode",
+      "LargestLineLength",
+      "NoOfiFrame",
+      "NoOfImage",
+      "NoOfCSS",
+      "NoOfJS",
+      "NoOfSelfRef",
+      "NoOfEmptyRef",
+      "NoOfExternalRef",
+      "CharContinuationRate",
+      "LetterRatioInURL",
+      "DegitRatioInURL",
+      "SpacialCharRatioInURL",
+      "DomainTitleMatchScore",
+      "URLTitleMatchScore",
+      "IsHTTPS",
+      "HasTitle",
+      "HasFavicon",
+      "Robots",
+      "IsResponsive",
+      "HasDescription",
+      "HasSocialNet",
+      "HasSubmitButton",
+      "HasHiddenFields",
+      "Bank",
+      "Pay",
+      "HasCopyrightInfo",
+      "TLD_app",
+      "TLD_com",
+      "TLD_dev",
+      "TLD_org",
+      "TLD_uk"
+    ],
+    [
+      "URLLength",
+      "DomainLength",
+      "TLDLength",
+      "NoOfSubDomain",
+      "NoOfLettersInURL",
+      "NoOfDegitsInURL",
+      "NoOfEqualsInURL",
+      "NoOfQMarkInURL",
+      "NoOfOtherSpecialCharsInURL",
+      "LineOfCode",
+      "LargestLineLength",
+      "NoOfiFrame",
+      "NoOfImage",
+      "NoOfCSS",
+      "NoOfJS",
+      "NoOfSelfRef",
+      "NoOfEmptyRef",
+      "NoOfExternalRef",
+      "CharContinuationRate",
+      "LetterRatioInURL",
+      "DegitRatioInURL",
+      "SpacialCharRatioInURL",
+      "DomainTitleMatchScore",
+      "URLTitleMatchScore",
+      "IsHTTPS",
+      "HasTitle",
+      "HasFavicon",
+      "Robots",
+      "IsResponsive",
+      "HasDescription",
+      "HasSocialNet",
+      "HasSubmitButton",
+      "HasHiddenFields",
+      "Pay",
+      "HasCopyrightInfo",
+      "TLD_app",
+      "TLD_com",
+      "TLD_org",
+      "TLD_uk",
+      "TLD_infrequent_sklearn"
+    ],
+    [
+      "URLLength",
+      "DomainLength",
+      "TLDLength",
+      "NoOfSubDomain",
+      "NoOfLettersInURL",
+      "NoOfDegitsInURL",
+      "NoOfQMarkInURL",
+      "NoOfOtherSpecialCharsInURL",
+      "LineOfCode",
+      "LargestLineLength",
+      "NoOfiFrame",
+      "NoOfImage",
+      "NoOfCSS",
+      "NoOfJS",
+      "NoOfSelfRef",
+      "NoOfEmptyRef",
+      "NoOfExternalRef",
+      "CharContinuationRate",
+      "LetterRatioInURL",
+      "DegitRatioInURL",
+      "SpacialCharRatioInURL",
+      "DomainTitleMatchScore",
+      "URLTitleMatchScore",
+      "IsHTTPS",
+      "HasTitle",
+      "HasFavicon",
+      "Robots",
+      "IsResponsive",
+      "HasDescription",
+      "HasSocialNet",
+      "HasSubmitButton",
+      "HasHiddenFields",
+      "HasPasswordField",
+      "Bank",
+      "Pay",
+      "HasCopyrightInfo",
+      "TLD_app",
+      "TLD_com",
+      "TLD_org",
+      "TLD_uk"
+    ],
+    [
+      "URLLength",
+      "DomainLength",
+      "TLDLength",
+      "NoOfSubDomain",
+      "NoOfLettersInURL",
+      "NoOfDegitsInURL",
+      "NoOfQMarkInURL",
+      "NoOfOtherSpecialCharsInURL",
+      "LineOfCode",
+      "LargestLineLength",
+      "NoOfiFrame",
+      "NoOfImage",
+      "NoOfCSS",
+      "NoOfJS",
+      "NoOfSelfRef",
+      "NoOfEmptyRef",
+      "NoOfExternalRef",
+      "CharContinuationRate",
+      "LetterRatioInURL",
+      "DegitRatioInURL",
+      "SpacialCharRatioInURL",
+      "DomainTitleMatchScore",
+      "URLTitleMatchScore",
+      "IsHTTPS",
+      "HasTitle",
+      "HasFavicon",
+      "Robots",
+      "IsResponsive",
+      "HasDescription",
+      "HasSocialNet",
+      "HasSubmitButton",
+      "HasHiddenFields",
+      "HasPasswordField",
+      "Pay",
+      "HasCopyrightInfo",
+      "TLD_app",
+      "TLD_com",
+      "TLD_dev",
+      "TLD_org",
+      "TLD_uk"
+    ],
+    [
+      "URLLength",
+      "DomainLength",
+      "TLDLength",
+      "NoOfSubDomain",
+      "NoOfLettersInURL",
+      "NoOfDegitsInURL",
+      "NoOfQMarkInURL",
+      "NoOfOtherSpecialCharsInURL",
+      "LineOfCode",
+      "LargestLineLength",
+      "NoOfiFrame",
+      "NoOfImage",
+      "NoOfCSS",
+      "NoOfJS",
+      "NoOfSelfRef",
+      "NoOfEmptyRef",
+      "NoOfExternalRef",
+      "CharContinuationRate",
+      "LetterRatioInURL",
+      "DegitRatioInURL",
+      "SpacialCharRatioInURL",
+      "DomainTitleMatchScore",
+      "URLTitleMatchScore",
+      "IsHTTPS",
+      "HasTitle",
+      "HasFavicon",
+      "Robots",
+      "IsResponsive",
+      "HasDescription",
+      "HasSocialNet",
+      "HasSubmitButton",
+      "HasHiddenFields",
+      "HasPasswordField",
+      "Bank",
+      "Pay",
+      "HasCopyrightInfo",
+      "TLD_app",
+      "TLD_com",
+      "TLD_org",
+      "TLD_uk"
+    ]
+  ],
+  "izgara": [
+    {
+      "params": {
+        "model__estimator__max_depth": 1,
+        "model__learning_rate": 0.5
+      },
+      "ort": 0.9999938362380494,
+      "std": 5.364666852805308e-06
+    },
+    {
+      "params": {
+        "model__estimator__max_depth": 1,
+        "model__learning_rate": 1.0
+      },
+      "ort": 0.9999986681650963,
+      "std": 1.6857948923367438e-06
+    },
+    {
+      "params": {
+        "model__estimator__max_depth": 2,
+        "model__learning_rate": 0.5
+      },
+      "ort": 0.9999988537430917,
+      "std": 1.7819304825419536e-06
+    },
+    {
+      "params": {
+        "model__estimator__max_depth": 2,
+        "model__learning_rate": 1.0
+      },
+      "ort": 0.9999997568334573,
+      "std": 4.1440679212719123e-07
+    },
+    {
+      "params": {
+        "model__estimator__max_depth": 3,
+        "model__learning_rate": 0.5
+      },
+      "ort": 0.9999998478521291,
+      "std": 2.3565131263488157e-07
+    },
+    {
+      "params": {
+        "model__estimator__max_depth": 3,
+        "model__learning_rate": 1.0
+      },
+      "ort": 0.999999726541121,
+      "std": 4.744530479618143e-07
+    }
+  ]
+}
