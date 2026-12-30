@@ -110,5 +110,5 @@ foreach ($yol in $dosyalar) {
     Copy-Item -LiteralPath (Join-Path $kok $yol) $hedefDosya -Force
 }
 Write-Output "GitHub: $gh ($(@(Get-ChildItem $gh -Recurse -File -Force).Count) dosya)"
-if (-not ($dosyalar -match '_Presentation\.mp4$')) { Write-Warning 'Video (.mp4) henuz yok; ZIP videosuz hazirlandi.' }
+if (-not ($dosyalar -match '_Presentation\.mp4$')) { Write-Output 'Not: ZIP''lerde .mp4 yok; video raporda YouTube baglantisi olarak veriliyor.' }
 if ([IO.File]::ReadAllText($html, $utf8) -match '<!--VIDEO-->\[') { Write-Warning 'Raporun kapaginda YouTube baglantisi henuz yok.' }

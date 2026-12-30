@@ -9,7 +9,7 @@
 
 - **Rapor:** [`reports/YusufAkilli_23040301062_PhishGuard_FET445_ProjectReport.pdf`](reports/YusufAkilli_23040301062_PhishGuard_FET445_ProjectReport.pdf) · Nehir'in teslim adıyla aynı rapor: [`NehirSevil_…_ProjectReport.pdf`](reports/NehirSevil_23040301072_PhishGuard_FET445_ProjectReport.pdf)
 - **Proje önerisi:** [`reports/YusufAkilli_23040301062_PhishGuard_FET445_ProjectOutline.pdf`](reports/YusufAkilli_23040301062_PhishGuard_FET445_ProjectOutline.pdf)
-- **Sunum videosu:** YouTube bağlantısı: <!--VIDEO-->https://youtu.be/_hbGgv4J0bU<!--/VIDEO--> · `reports/<Ad>_<No>_PhishGuard_FET445_Presentation.mp4`
+- **Sunum videosu:** YouTube bağlantısı: <!--VIDEO-->https://youtu.be/_hbGgv4J0bU<!--/VIDEO-->
 
 ## Araştırma sorusu
 
@@ -82,7 +82,7 @@ phishguard/
 ├── demo/                      # yerel demo: öznitelik çıkarma, eğitim, sunucu, sayfa, model
 ├── data/                      # raw/ (indirilir) ve processed/bolme.csv (üretilir) — depoda yok
 ├── results/                   # veri sözlüğü, ÇD (cv/*.json) ve test sonuçları, üye ve ekip tabloları
-├── reports/                   # proje önerisi, rapor, video; figures/ altında tüm şekiller
+├── reports/                   # proje önerisi, rapor; figures/ altında tüm şekiller
 ├── requirements.txt
 ├── teslim_hazirla.ps1         # raporu PDF'e çevirir, ALMS ZIP'lerini hazırlar (Windows)
 └── tum_notebooklari_calistir.py
