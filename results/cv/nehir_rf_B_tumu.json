@@ -1,0 +1,165 @@
+{
+  "anahtar": "nehir_rf_B_tumu",
+  "uye": "Nehir",
+  "model": "rf",
+  "model_adi": "Rastgele orman",
+  "aile": "topluluk",
+  "yapilandirma": "B",
+  "secim": null,
+  "secim_yolu": "Tüm öznitelikler (ortak referans)",
+  "k": null,
+  "n_oznitelik": 68,
+  "alt_kume": "Tümü (68)",
+  "en_iyi_param": {
+    "model__class_weight": null,
+    "model__max_depth": 20,
+    "model__min_samples_leaf": 1
+  },
+  "alt_orneklem": 30000,
+  "metrikler": {
+    "pr_auc": {
+      "ort": 0.9999988627909623,
+      "std": 1.5988881686437865e-06,
+      "katmanlar": [
+        0.9999998378438744,
+        0.9999987203027819,
+        0.9999997335905814,
+        0.9999998880378491,
+        0.9999961341797249
+      ]
+    },
+    "roc_auc": {
+      "ort": 0.9999991159054389,
+      "std": 1.2646598390112516e-06,
+      "katmanlar": [
+        0.9999998789649106,
+        0.9999990346010734,
+        0.9999998011566389,
+        0.9999999164281526,
+        0.9999969483764185
+      ]
+    },
+    "f1": {
+      "ort": 0.9998507617363226,
+      "std": 5.5622771815533526e-05,
+      "katmanlar": [
+        0.9998445418648758,
+        0.9998445611962571,
+        0.9997823450763347,
+        0.9999378186792688,
+        0.9998445418648758
+      ]
+    },
+    "duyarlilik": {
+      "ort": 0.9997637295388664,
+      "std": 0.00011122317058404774,
+      "katmanlar": [
+        0.9997512901821799,
+        0.99987564509109,
+        0.99962693527327,
+        0.99987564509109,
+        0.9996891320567023
+      ]
+    },
+    "kesinlik": {
+      "ort": 0.9999378186777299,
+      "std": 7.614678463223558e-05,
+      "katmanlar": [
+        0.9999378109452737,
+        0.9998134792340214,
+        0.9999378032093544,
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "egitim_pr_auc": {
+    "ort": 1.0,
+    "std": 0.0
+  },
+  "oof_esik": {
+    "esik": 0.01333427741104749,
+    "kesinlik": 0.9500041348187177,
+    "duyarlilik": 0.9999875646637485
+  },
+  "sure_sn": {
+    "ayar": 36.594629400002304,
+    "egitim_katman_ort": 200.62797455999535,
+    "tahmin_katman_ort": 1.1534762800030876
+  },
+  "secilen_oznitelikler": null,
+  "izgara": [
+    {
+      "params": {
+        "model__class_weight": null,
+        "model__max_depth": 20,
+        "model__min_samples_leaf": 1
+      },
+      "ort": 0.9999968251511673,
+      "std": 4.787277879988279e-06
+    },
+    {
+      "params": {
+        "model__class_weight": null,
+        "model__max_depth": 20,
+        "model__min_samples_leaf": 5
+      },
+      "ort": 0.999993126116884,
+      "std": 6.872625746865353e-06
+    },
+    {
+      "params": {
+        "model__class_weight": null,
+        "model__max_depth": null,
+        "model__min_samples_leaf": 1
+      },
+      "ort": 0.9999967966390114,
+      "std": 4.8438734184047795e-06
+    },
+    {
+      "params": {
+        "model__class_weight": null,
+        "model__max_depth": null,
+        "model__min_samples_leaf": 5
+      },
+      "ort": 0.999993126116884,
+      "std": 6.872625746865353e-06
+    },
+    {
+      "params": {
+        "model__class_weight": "balanced",
+        "model__max_depth": 20,
+        "model__min_samples_leaf": 1
+      },
+      "ort": 0.9999961693090546,
+      "std": 5.057763006146859e-06
+    },
+    {
+      "params": {
+        "model__class_weight": "balanced",
+        "model__max_depth": 20,
+        "model__min_samples_leaf": 5
+      },
+      "ort": 0.9999933139013208,
+      "std": 6.182181069562247e-06
+    },
+    {
+      "params": {
+        "model__class_weight": "balanced",
+        "model__max_depth": null,
+        "model__min_samples_leaf": 1
+      },
+      "ort": 0.999996140911214,
+      "std": 5.1129649937858115e-06
+    },
+    {
+      "params": {
+        "model__class_weight": "balanced",
+        "model__max_depth": null,
+        "model__min_samples_leaf": 5
+      },
+      "ort": 0.9999933139013208,
+      "std": 6.182181069562247e-06
+    }
+  ]
+}

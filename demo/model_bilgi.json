@@ -1,0 +1,47 @@
+{
+  "cd": {
+    "pr_auc": [
+      0.99843,
+      0.0002
+    ],
+    "roc_auc": [
+      0.99821,
+      0.00025
+    ],
+    "f1": [
+      0.99284,
+      0.00061
+    ],
+    "duyarlilik": [
+      0.99024,
+      0.00073
+    ],
+    "kesinlik": [
+      0.99545,
+      0.00075
+    ],
+    "zor_alt_kume_duyarlilik": 0.3179
+  },
+  "uyusma": {
+    "URLLength": 0.7941,
+    "DomainLength": 0.9999,
+    "CharContinuationRate": 0.9999,
+    "TLDLength": 0.9999,
+    "NoOfSubDomain": 1.0,
+    "NoOfObfuscatedChar": 0.9978,
+    "ObfuscationRatio": 0.9976,
+    "NoOfLettersInURL": 0.9059,
+    "LetterRatioInURL": 0.7967,
+    "NoOfDegitsInURL": 0.9882,
+    "DegitRatioInURL": 0.9221,
+    "NoOfEqualsInURL": 0.9987,
+    "NoOfQMarkInURL": 0.9998,
+    "NoOfAmpersandInURL": 0.9861,
+    "NoOfOtherSpecialCharsInURL": 0.8867,
+    "SpacialCharRatioInURL": 0.8154,
+    "IsDomainIP": 0.9999,
+    "HasObfuscation": 0.9983,
+    "IsHTTPS": 0.9977,
+    "TLD": 0.9999
+  }
+}

@@ -1,0 +1,273 @@
+{
+  "anahtar": "nehir_nb_B_anova30",
+  "uye": "Nehir",
+  "model": "nb",
+  "model_adi": "Naive Bayes (Gauss)",
+  "aile": "temel",
+  "yapilandirma": "B",
+  "secim": "anova",
+  "secim_yolu": "Filtre: ANOVA F (SelectKBest)",
+  "k": 30,
+  "n_oznitelik": 30,
+  "alt_kume": "ANOVA-F (30)",
+  "en_iyi_param": {
+    "model__var_smoothing": 0.001
+  },
+  "alt_orneklem": null,
+  "metrikler": {
+    "pr_auc": {
+      "ort": 0.9983372555399848,
+      "std": 0.00042300859538667247,
+      "katmanlar": [
+        0.998251968072625,
+        0.9983484229732161,
+        0.9987837111949804,
+        0.9976822024214695,
+        0.9986199730376326
+      ]
+    },
+    "roc_auc": {
+      "ort": 0.9992254317796663,
+      "std": 0.00016213884490885042,
+      "katmanlar": [
+        0.9991202319581003,
+        0.9992661671352568,
+        0.9994176483131133,
+        0.9990077341652617,
+        0.9993153773265991
+      ]
+    },
+    "f1": {
+      "ort": 0.9939284455091544,
+      "std": 0.000656276954170001,
+      "katmanlar": [
+        0.9929405884925345,
+        0.9937248290718367,
+        0.9946067275618045,
+        0.9944235022897909,
+        0.9939465801298053
+      ]
+    },
+    "duyarlilik": {
+      "ort": 0.9904496643816877,
+      "std": 0.001679693090427139,
+      "katmanlar": [
+        0.9882484611080022,
+        0.9895541876515576,
+        0.9918547534663931,
+        0.9923521731020332,
+        0.9902387465804526
+      ]
+    },
+    "kesinlik": {
+      "ort": 0.9974336112139991,
+      "std": 0.0005561361418557037,
+      "katmanlar": [
+        0.9976774841503986,
+        0.9979307750188111,
+        0.9973740152557209,
+        0.9965034965034965,
+        0.9976822851415685
+      ]
+    }
+  },
+  "egitim_pr_auc": {
+    "ort": 0.9981841699899234,
+    "std": 0.00048726557954298323
+  },
+  "oof_esik": {
+    "esik": 8.050576353458883e-22,
+    "kesinlik": 0.9500065095690665,
+    "duyarlilik": 0.9981471348985277
+  },
+  "sure_sn": {
+    "ayar": 9.392080100020394,
+    "egitim_katman_ort": 1.307110780000221,
+    "tahmin_katman_ort": 0.20851560000446626
+  },
+  "secilen_oznitelikler": [
+    [
+      "URLLength",
+      "NoOfLettersInURL",
+      "NoOfDegitsInURL",
+      "NoOfOtherSpecialCharsInURL",
+      "LineOfCode",
+      "LargestLineLength",
+      "NoOfiFrame",
+      "NoOfImage",
+      "NoOfCSS",
+      "NoOfJS",
+      "NoOfSelfRef",
+      "NoOfEmptyRef",
+      "NoOfExternalRef",
+      "CharContinuationRate",
+      "LetterRatioInURL",
+      "DegitRatioInURL",
+      "SpacialCharRatioInURL",
+      "DomainTitleMatchScore",
+      "URLTitleMatchScore",
+      "IsHTTPS",
+      "HasTitle",
+      "HasFavicon",
+      "Robots",
+      "IsResponsive",
+      "HasDescription",
+      "HasSocialNet",
+      "HasSubmitButton",
+      "HasHiddenFields",
+      "Pay",
+      "HasCopyrightInfo"
+    ],
+    [
+      "URLLength",
+      "NoOfLettersInURL",
+      "NoOfDegitsInURL",
+      "NoOfOtherSpecialCharsInURL",
+      "LineOfCode",
+      "LargestLineLength",
+      "NoOfiFrame",
+      "NoOfImage",
+      "NoOfCSS",
+      "NoOfJS",
+      "NoOfSelfRef",
+      "NoOfEmptyRef",
+      "NoOfExternalRef",
+      "CharContinuationRate",
+      "LetterRatioInURL",
+      "DegitRatioInURL",
+      "SpacialCharRatioInURL",
+      "DomainTitleMatchScore",
+      "URLTitleMatchScore",
+      "IsHTTPS",
+      "HasTitle",
+      "HasFavicon",
+      "Robots",
+      "IsResponsive",
+      "HasDescription",
+      "HasSocialNet",
+      "HasSubmitButton",
+      "HasHiddenFields",
+      "Pay",
+      "HasCopyrightInfo"
+    ],
+    [
+      "URLLength",
+      "NoOfLettersInURL",
+      "NoOfDegitsInURL",
+      "NoOfOtherSpecialCharsInURL",
+      "LineOfCode",
+      "LargestLineLength",
+      "NoOfiFrame",
+      "NoOfImage",
+      "NoOfCSS",
+      "NoOfJS",
+      "NoOfSelfRef",
+      "NoOfEmptyRef",
+      "NoOfExternalRef",
+      "CharContinuationRate",
+      "LetterRatioInURL",
+      "DegitRatioInURL",
+      "SpacialCharRatioInURL",
+      "DomainTitleMatchScore",
+      "URLTitleMatchScore",
+      "IsHTTPS",
+      "HasTitle",
+      "HasFavicon",
+      "Robots",
+      "IsResponsive",
+      "HasDescription",
+      "HasSocialNet",
+      "HasSubmitButton",
+      "HasHiddenFields",
+      "Pay",
+      "HasCopyrightInfo"
+    ],
+    [
+      "URLLength",
+      "NoOfLettersInURL",
+      "NoOfDegitsInURL",
+      "NoOfOtherSpecialCharsInURL",
+      "LineOfCode",
+      "LargestLineLength",
+      "NoOfiFrame",
+      "NoOfImage",
+      "NoOfCSS",
+      "NoOfJS",
+      "NoOfSelfRef",
+      "NoOfEmptyRef",
+      "NoOfExternalRef",
+      "CharContinuationRate",
+      "LetterRatioInURL",
+      "DegitRatioInURL",
+      "SpacialCharRatioInURL",
+      "DomainTitleMatchScore",
+      "URLTitleMatchScore",
+      "IsHTTPS",
+      "HasTitle",
+      "HasFavicon",
+      "Robots",
+      "IsResponsive",
+      "HasDescription",
+      "HasSocialNet",
+      "HasSubmitButton",
+      "HasHiddenFields",
+      "Pay",
+      "HasCopyrightInfo"
+    ],
+    [
+      "URLLength",
+      "NoOfLettersInURL",
+      "NoOfDegitsInURL",
+      "NoOfOtherSpecialCharsInURL",
+      "LineOfCode",
+      "LargestLineLength",
+      "NoOfiFrame",
+      "NoOfImage",
+      "NoOfCSS",
+      "NoOfJS",
+      "NoOfSelfRef",
+      "NoOfEmptyRef",
+      "NoOfExternalRef",
+      "CharContinuationRate",
+      "LetterRatioInURL",
+      "DegitRatioInURL",
+      "SpacialCharRatioInURL",
+      "DomainTitleMatchScore",
+      "URLTitleMatchScore",
+      "IsHTTPS",
+      "HasTitle",
+      "HasFavicon",
+      "Robots",
+      "IsResponsive",
+      "HasDescription",
+      "HasSocialNet",
+      "HasSubmitButton",
+      "HasHiddenFields",
+      "Pay",
+      "HasCopyrightInfo"
+    ]
+  ],
+  "izgara": [
+    {
+      "params": {
+        "model__var_smoothing": 1e-09
+      },
+      "ort": 0.9975886517561422,
+      "std": 0.00039262911173636546
+    },
+    {
+      "params": {
+        "model__var_smoothing": 1e-06
+      },
+      "ort": 0.9975443685588878,
+      "std": 0.0003834160832211784
+    },
+    {
+      "params": {
+        "model__var_smoothing": 0.001
+      },
+      "ort": 0.9983372555399848,
+      "std": 0.00037835038974052144
+    }
+  ]
+}

@@ -1,0 +1,326 @@
+{
+  "anahtar": "nehir_rf_B_anova30",
+  "uye": "Nehir",
+  "model": "rf",
+  "model_adi": "Rastgele orman",
+  "aile": "topluluk",
+  "yapilandirma": "B",
+  "secim": "anova",
+  "secim_yolu": "Filtre: ANOVA F (SelectKBest)",
+  "k": 30,
+  "n_oznitelik": 30,
+  "alt_kume": "ANOVA-F (30)",
+  "en_iyi_param": {
+    "model__class_weight": null,
+    "model__max_depth": null,
+    "model__min_samples_leaf": 1
+  },
+  "alt_orneklem": 30000,
+  "metrikler": {
+    "pr_auc": {
+      "ort": 0.9999983896950602,
+      "std": 6.137844361998507e-07,
+      "katmanlar": [
+        0.9999983386605745,
+        0.9999983855701544,
+        0.9999985388158112,
+        0.9999992022643893,
+        0.9999974831643713
+      ]
+    },
+    "roc_auc": {
+      "ort": 0.9999988156082568,
+      "std": 4.5446191076522905e-07,
+      "katmanlar": [
+        0.9999987752401676,
+        0.9999988098216217,
+        0.9999989294158171,
+        0.9999994178788562,
+        0.9999981456848209
+      ]
+    },
+    "f1": {
+      "ort": 0.9994899243967561,
+      "std": 0.00025713495684733526,
+      "katmanlar": [
+        0.9991600559962669,
+        0.9995646766169154,
+        0.9996890353877729,
+        0.9997512283102183,
+        0.9992846256726073
+      ]
+    },
+    "duyarlilik": {
+      "ort": 0.9991170956099207,
+      "std": 0.0004534966006798353,
+      "katmanlar": [
+        0.9985077410930796,
+        0.9993782254554499,
+        0.9994404029099049,
+        0.9995025803643599,
+        0.9987565282268093
+      ]
+    },
+    "kesinlik": {
+      "ort": 0.9998630989209228,
+      "std": 0.00010224007288176509,
+      "katmanlar": [
+        0.999813223757938,
+        0.999751197362692,
+        0.9999377916018662,
+        1.0,
+        0.9998132818821186
+      ]
+    }
+  },
+  "egitim_pr_auc": {
+    "ort": 1.0,
+    "std": 0.0
+  },
+  "oof_esik": {
+    "esik": 0.013333333333333334,
+    "kesinlik": 0.953801994994722,
+    "duyarlilik": 1.0
+  },
+  "sure_sn": {
+    "ayar": 24.01615860001766,
+    "egitim_katman_ort": 83.03354469999321,
+    "tahmin_katman_ort": 0.6319862000003923
+  },
+  "secilen_oznitelikler": [
+    [
+      "URLLength",
+      "NoOfLettersInURL",
+      "NoOfDegitsInURL",
+      "NoOfOtherSpecialCharsInURL",
+      "LineOfCode",
+      "LargestLineLength",
+      "NoOfiFrame",
+      "NoOfImage",
+      "NoOfCSS",
+      "NoOfJS",
+      "NoOfSelfRef",
+      "NoOfEmptyRef",
+      "NoOfExternalRef",
+      "CharContinuationRate",
+      "LetterRatioInURL",
+      "DegitRatioInURL",
+      "SpacialCharRatioInURL",
+      "DomainTitleMatchScore",
+      "URLTitleMatchScore",
+      "IsHTTPS",
+      "HasTitle",
+      "HasFavicon",
+      "Robots",
+      "IsResponsive",
+      "HasDescription",
+      "HasSocialNet",
+      "HasSubmitButton",
+      "HasHiddenFields",
+      "Pay",
+      "HasCopyrightInfo"
+    ],
+    [
+      "URLLength",
+      "NoOfLettersInURL",
+      "NoOfDegitsInURL",
+      "NoOfOtherSpecialCharsInURL",
+      "LineOfCode",
+      "LargestLineLength",
+      "NoOfiFrame",
+      "NoOfImage",
+      "NoOfCSS",
+      "NoOfJS",
+      "NoOfSelfRef",
+      "NoOfEmptyRef",
+      "NoOfExternalRef",
+      "CharContinuationRate",
+      "LetterRatioInURL",
+      "DegitRatioInURL",
+      "SpacialCharRatioInURL",
+      "DomainTitleMatchScore",
+      "URLTitleMatchScore",
+      "IsHTTPS",
+      "HasTitle",
+      "HasFavicon",
+      "Robots",
+      "IsResponsive",
+      "HasDescription",
+      "HasSocialNet",
+      "HasSubmitButton",
+      "HasHiddenFields",
+      "Pay",
+      "HasCopyrightInfo"
+    ],
+    [
+      "URLLength",
+      "NoOfLettersInURL",
+      "NoOfDegitsInURL",
+      "NoOfOtherSpecialCharsInURL",
+      "LineOfCode",
+      "LargestLineLength",
+      "NoOfiFrame",
+      "NoOfImage",
+      "NoOfCSS",
+      "NoOfJS",
+      "NoOfSelfRef",
+      "NoOfEmptyRef",
+      "NoOfExternalRef",
+      "CharContinuationRate",
+      "LetterRatioInURL",
+      "DegitRatioInURL",
+      "SpacialCharRatioInURL",
+      "DomainTitleMatchScore",
+      "URLTitleMatchScore",
+      "IsHTTPS",
+      "HasTitle",
+      "HasFavicon",
+      "Robots",
+      "IsResponsive",
+      "HasDescription",
+      "HasSocialNet",
+      "HasSubmitButton",
+      "HasHiddenFields",
+      "Pay",
+      "HasCopyrightInfo"
+    ],
+    [
+      "URLLength",
+      "NoOfLettersInURL",
+      "NoOfDegitsInURL",
+      "NoOfOtherSpecialCharsInURL",
+      "LineOfCode",
+      "LargestLineLength",
+      "NoOfiFrame",
+      "NoOfImage",
+      "NoOfCSS",
+      "NoOfJS",
+      "NoOfSelfRef",
+      "NoOfEmptyRef",
+      "NoOfExternalRef",
+      "CharContinuationRate",
+      "LetterRatioInURL",
+      "DegitRatioInURL",
+      "SpacialCharRatioInURL",
+      "DomainTitleMatchScore",
+      "URLTitleMatchScore",
+      "IsHTTPS",
+      "HasTitle",
+      "HasFavicon",
+      "Robots",
+      "IsResponsive",
+      "HasDescription",
+      "HasSocialNet",
+      "HasSubmitButton",
+      "HasHiddenFields",
+      "Pay",
+      "HasCopyrightInfo"
+    ],
+    [
+      "URLLength",
+      "NoOfLettersInURL",
+      "NoOfDegitsInURL",
+      "NoOfOtherSpecialCharsInURL",
+      "LineOfCode",
+      "LargestLineLength",
+      "NoOfiFrame",
+      "NoOfImage",
+      "NoOfCSS",
+      "NoOfJS",
+      "NoOfSelfRef",
+      "NoOfEmptyRef",
+      "NoOfExternalRef",
+      "CharContinuationRate",
+      "LetterRatioInURL",
+      "DegitRatioInURL",
+      "SpacialCharRatioInURL",
+      "DomainTitleMatchScore",
+      "URLTitleMatchScore",
+      "IsHTTPS",
+      "HasTitle",
+      "HasFavicon",
+      "Robots",
+      "IsResponsive",
+      "HasDescription",
+      "HasSocialNet",
+      "HasSubmitButton",
+      "HasHiddenFields",
+      "Pay",
+      "HasCopyrightInfo"
+    ]
+  ],
+  "izgara": [
+    {
+      "params": {
+        "model__class_weight": null,
+        "model__max_depth": 20,
+        "model__min_samples_leaf": 1
+      },
+      "ort": 0.9999909106998766,
+      "std": 8.347626182439903e-06
+    },
+    {
+      "params": {
+        "model__class_weight": null,
+        "model__max_depth": 20,
+        "model__min_samples_leaf": 5
+      },
+      "ort": 0.9999832934081624,
+      "std": 1.4186945145413325e-05
+    },
+    {
+      "params": {
+        "model__class_weight": null,
+        "model__max_depth": null,
+        "model__min_samples_leaf": 1
+      },
+      "ort": 0.9999909107118394,
+      "std": 8.347633094661693e-06
+    },
+    {
+      "params": {
+        "model__class_weight": null,
+        "model__max_depth": null,
+        "model__min_samples_leaf": 5
+      },
+      "ort": 0.9999832934081624,
+      "std": 1.4186945145413325e-05
+    },
+    {
+      "params": {
+        "model__class_weight": "balanced",
+        "model__max_depth": 20,
+        "model__min_samples_leaf": 1
+      },
+      "ort": 0.9999899864364032,
+      "std": 8.935359499362123e-06
+    },
+    {
+      "params": {
+        "model__class_weight": "balanced",
+        "model__max_depth": 20,
+        "model__min_samples_leaf": 5
+      },
+      "ort": 0.9999807327913691,
+      "std": 1.5096756227360405e-05
+    },
+    {
+      "params": {
+        "model__class_weight": "balanced",
+        "model__max_depth": null,
+        "model__min_samples_leaf": 1
+      },
+      "ort": 0.9999899864364032,
+      "std": 8.935359499362123e-06
+    },
+    {
+      "params": {
+        "model__class_weight": "balanced",
+        "model__max_depth": null,
+        "model__min_samples_leaf": 5
+      },
+      "ort": 0.9999807327913691,
+      "std": 1.5096756227360405e-05
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "anahtar": "nehir_hgb_B_anova30",
+  "uye": "Nehir",
+  "model": "hgb",
+  "model_adi": "Gradyan artırma (HGB)",
+  "yapilandirma": "B",
+  "secim": "anova",
+  "k": 30,
+  "params": {
+    "model__learning_rate": 0.1,
+    "model__max_leaf_nodes": 15
+  },
+  "esik": 0.00022239277616977523,
+  "egitim_suresi_sn": 1.5676057999953628,
+  "esik_0_5": {
+    "pr_auc": 0.9999999628943599,
+    "roc_auc": 0.9999999723351808,
+    "f1": 0.9998258836405244,
+    "duyarlilik": 0.9997015519299642,
+    "kesinlik": 0.9999502462809094
+  },
+  "secilen_esik": {
+    "pr_auc": 0.9999999628943599,
+    "roc_auc": 0.9999999723351808,
+    "f1": 0.9765623102518641,
+    "duyarlilik": 1.0,
+    "kesinlik": 0.9541981109687219
+  }
+}

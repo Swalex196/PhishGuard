@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhishGuard demosu</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #F7F5EF; color: #14233A; font: 18px/1.5 "Segoe UI", system-ui, sans-serif; }
+main { max-width: 980px; margin: 0 auto; padding: 36px 24px 48px; }
+h1 { font-size: 34px; margin: 0; line-height: 1.2; }
+.alt { margin: 6px 0 24px; color: #45536A; }
+form { display: flex; gap: 10px; flex-wrap: wrap; }
+input { flex: 1 1 420px; min-width: 0; font: 20px Consolas, monospace; font-variant-ligatures: none; padding: 13px 14px; border: 2px solid #8793A5; border-radius: 6px; background: #fff; color: inherit; }
+button { font: inherit; cursor: pointer; border-radius: 6px; }
+form button { padding: 13px 26px; border: 0; background: #1F5FA6; color: #fff; font-weight: 600; }
+button:focus-visible, input:focus-visible { outline: 3px solid #A84A0A; outline-offset: 2px; }
+.ornek { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 8px; margin: 14px 0 26px; }
+.ornek button { text-align: left; padding: 9px 12px; border: 1px solid #CFCABB; background: #fff; color: inherit; font-size: 15px; }
+.ornek code { display: block; font: 15px Consolas, monospace; font-variant-ligatures: none; overflow-wrap: anywhere; color: #1F5FA6; }
+#sonuc { background: #fff; border: 1px solid #CFCABB; border-radius: 8px; padding: 24px; }
+#url { font: 17px Consolas, monospace; font-variant-ligatures: none; overflow-wrap: anywhere; margin: 0 0 6px; }
+#karar { font-size: 32px; font-weight: 700; margin: 0; line-height: 1.25; }
+.olt { color: #A3261B; } .mes { color: #1C6B3C; }
+.cubuk { position: relative; height: 18px; background: #E8E4D8; border-radius: 4px; margin: 16px 0 4px; }
+.cubuk i { display: block; height: 100%; border-radius: 4px; background: currentColor; }
+.cubuk::after { content: ""; position: absolute; left: 50%; top: -5px; bottom: -5px; border-left: 2px dashed #14233A; }
+.olcek { display: flex; justify-content: space-between; font-size: 14px; color: #45536A; }
+h2 { font-size: 19px; margin: 24px 0 6px; }
+ul { list-style: none; margin: 0; padding: 0; } li { padding: 3px 0; }
+li b { display: inline-block; width: 58px; }
+#not { margin: 16px 0 0; padding: 12px 14px; background: #F7F5EF; border-radius: 6px; }
+details { margin-top: 18px; } summary { cursor: pointer; }
+table { border-collapse: collapse; margin-top: 8px; font-size: 15px; } td { padding: 3px 18px 3px 0; border-bottom: 1px solid #E8E4D8; }
+.dip { font-size: 15px; color: #45536A; margin-top: 22px; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+<h1>PhishGuard</h1>
+<p class="alt">Yalnızca adrese bakarak oltalama tahmini. Yazdığınız site açılmaz.</p>
+<form id="f">
+  <input id="g" aria-label="Web adresi" placeholder="https://www.ornek.com" autocomplete="off" spellcheck="false" autofocus>
+  <button>Tahmin et</button>
+</form>
+<div class="ornek" id="o"></div>
+<section id="sonuc" aria-live="polite" hidden>
+  <p id="url"></p>
+  <p id="karar"></p>
+  <div id="ayrinti">
+    <div class="cubuk" id="c"><i></i></div>
+    <div class="olcek"><span>0 meşru</span><span>eşik 0,5</span><span>1 oltalama</span></div>
+    <h2>Adres, verideki meşru sitelerin kalıbında mı?</h2>
+    <ul id="b"></ul>
+    <p id="not"></p>
+    <details><summary>Modele giren 20 öznitelik</summary><table id="t"></table></details>
+  </div>
+</section>
+<p class="dip">Model: AdaBoost, yalnız URL (A yapılandırması). Eğitim: PhiUSIIL veri seti. Bu bir ders projesi demosudur; gerçek bir güvenlik aracı olarak kullanmayın.</p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const ORNEK = [
+  ["Meşru site, ana sayfa", "https://www.wikipedia.org"],
+  ["Aynı site, alt sayfa", "https://tr.wikipedia.org/wiki/Oltalama"],
+  ["Uydurma sahte giriş adresi", "http://hesap-dogrula.example/giris.php?id=48213"],
+  ["Aynı sahte ad, düzgün kalıpta", "https://www.hesap-dogrula.example"],
+];
+for (const [ad, u] of ORNEK) {
+  const d = document.createElement("button"), k = document.createElement("code");
+  d.type = "button"; d.textContent = ad; k.textContent = u; d.append(k);
+  d.onclick = () => { $("g").value = u; sor(u); };
+  $("o").append(d);
+}
+$("f").onsubmit = e => { e.preventDefault(); sor($("g").value); };
+async function sor(url) {
+  let r;
+  try {
+    r = await (await fetch("/tahmin", { method: "POST", body: JSON.stringify({ url }) })).json();
+  } catch { r = { hata: "Demo sunucusuna ulaşılamadı. Terminalde çalıştığını kontrol edin." }; }
+  $("sonuc").hidden = false;
+  $("ayrinti").hidden = !!r.hata;
+  $("url").textContent = r.hata ? "" : r.url;
+  $("karar").className = r.hata ? "" : r.oltalama ? "olt" : "mes";
+  if (r.hata) { $("karar").textContent = r.hata; return; }
+  const s = r.olasilik.toFixed(2).replace(".", ",");
+  $("karar").textContent = (r.oltalama ? "Oltalama" : "Meşru") + " (model skoru " + s + ")";
+  $("c").className = "cubuk " + $("karar").className;
+  $("c").firstElementChild.style.width = 100 * r.olasilik + "%";
+  const m = [["https", "https:// ile başlıyor"], ["www", "www. ile başlıyor"], ["yol_yok", "Alan adından sonra / ya da sayfa yok"]];
+  $("b").replaceChildren(...m.map(([a, y]) => {
+    const l = document.createElement("li"), k = document.createElement("b");
+    k.textContent = r.bicim[a] ? "Evet" : "Hayır"; l.append(k, y); return l;
+  }));
+  $("not").textContent = m.every(([a]) => r.bicim[a])
+    ? "Adres bu kalıba uyuyor. Eğitim verisindeki meşru sitelerin hepsi böyle, ama böyle görünen bir oltalama adresi de gözden kaçabilir."
+    : "Adres bu kalıbın dışında. Eğitim verisinde kalıp dışında hiç meşru site yok; model bu yüzden gerçek sitelerin alt sayfalarına da oltalama diyebilir.";
+  $("t").replaceChildren(...Object.entries(r.oznitelikler).map(([a, d]) => {
+    const tr = document.createElement("tr");
+    for (const x of [a, typeof d === "number" ? String(+d.toFixed(3)).replace(".", ",") : d]) {
+      const td = document.createElement("td"); td.textContent = x; tr.append(td);
+    }
+    return tr;
+  }));
+}
+</script>
+</body>
+</html>

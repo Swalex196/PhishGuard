@@ -7,9 +7,9 @@
 | Nehir Sevil | 23040301072 | Filtre: ANOVA F (`SelectKBest`) | Kukla · Lojistik regresyon, Naive Bayes · Rastgele orman, HGB | N1 veri sözlüğü + EDA, N2 modelleme, N3 sızıntı ablasyonu |
 | Yusuf Akıllı | 23040301062 | Gömülü: Extra Trees önemi (`SelectFromModel`) | Kukla · Karar ağacı, k-NN · Extra Trees, AdaBoost | Y1 modelleme, Y2 ekip karşılaştırması + hata analizi |
 
-- **Rapor:** `reports/<Ad>_<No>_PhishGuard_FET445_ProjectReport.pdf`
+- **Rapor:** [`reports/YusufAkilli_23040301062_PhishGuard_FET445_ProjectReport.pdf`](reports/YusufAkilli_23040301062_PhishGuard_FET445_ProjectReport.pdf)
 - **Proje önerisi:** [`reports/YusufAkilli_23040301062_PhishGuard_FET445_ProjectOutline.pdf`](reports/YusufAkilli_23040301062_PhishGuard_FET445_ProjectOutline.pdf)
-- **Sunum videosu:** YouTube bağlantısı: _[eklenecek]_ · `reports/<Ad>_<No>_PhishGuard_FET445_Presentation.mp4`
+- **Sunum videosu:** YouTube bağlantısı: <!--VIDEO-->[YouTube bağlantısı eklenecek]<!--/VIDEO--> · `reports/<Ad>_<No>_PhishGuard_FET445_Presentation.mp4`
 
 ## Araştırma sorusu
 
@@ -54,6 +54,16 @@ Notebook'lar tek tek de çalıştırılabilir; **sıra önemlidir** (bölme N1'd
 
 Tüm rastgelelik `SEED = 42` ile sabitlenmiştir; yollar proje köküne görelidir.
 
+## Demo: URL yaz, tahmini gör
+
+Yazılan adresi **açmadan**, yalnız metnine bakarak oltalama skoru veren yerel uygulama. Eğitilmiş model depodadır; veri indirmek gerekmez.
+
+```bash
+python -m demo.uygulama    # sonra tarayıcıda http://127.0.0.1:8445
+```
+
+Model, A yapılandırmasındaki AdaBoost'un aynı hiperparametrelerle, öznitelikleri URL metninden hesaplanarak eğitilmiş halidir (ÇD PR-AUC 0,9984 ± 0,0002). Yeniden eğitmek için önce veri ve bölme üretilmiş olmalıdır: `python -m demo.egit`. Demo bir koruma aracı değildir, URL biçimi kısayolunu göstermek içindir: `https://www.wikipedia.org` 0,29 ile "meşru", `https://tr.wikipedia.org/wiki/Oltalama` 0,68 ile "oltalama" çıkar.
+
 ## Depo yapısı
 
 ```
@@ -69,10 +79,12 @@ phishguard/
 │   ├── secim.py               # Yusuf'un seçim tekniği: Extra Trees önemi (gömülü)
 │   ├── gorsel.py              # grafik yardımcıları
 │   └── YusufAkilli_..._FET445_{1,2}.ipynb
+├── demo/                      # yerel demo: öznitelik çıkarma, eğitim, sunucu, sayfa, model
 ├── data/                      # raw/ (indirilir) ve processed/bolme.csv (üretilir) — depoda yok
 ├── results/                   # veri sözlüğü, ÇD (cv/*.json) ve test sonuçları, üye ve ekip tabloları
 ├── reports/                   # proje önerisi, rapor, video; figures/ altında tüm şekiller
 ├── requirements.txt
+├── teslim_hazirla.ps1         # raporu PDF'e çevirir, ALMS ZIP'lerini hazırlar (Windows)
 └── tum_notebooklari_calistir.py
 ```
 
@@ -114,7 +126,7 @@ Tüm sayılar `tum_notebooklari_calistir.py` çıktısıdır (5 katmanlı gruplu
 | Nehir — HGB | 0,2618 ± 0,0804 | 0,9497 ± 0,0437 |
 | Yusuf — AdaBoost | 0,3338 ± 0,0620 | **0,9965 ± 0,0066** |
 
-**Sonuç:** Yalnızca URL'ye bakan modellerin ~0,999'luk başarısının büyük kısmı veri toplama artefaktıdır; sayfa içeriği biçimden bağımsız, sağlam bir sinyal taşır.
+**Sonuç:** Yalnızca URL'ye bakan modellerin ~0,999'luk başarısının büyük kısmı veri toplama artefaktıdır; sayfa içeriği, biçim farkı kaldırıldığında da ayırt edici kalır. Ancak oltalama sayfalarının önemli bir kısmı neredeyse boştur; bu sinyal de kısmen veri toplama biçiminden gelebilir (rapor §10).
 
 Ek bulgular: (i) 3 sızıntılı sütun dahil edilseydi A'da hata ~17 kat azalmış görünecekti (N3). (ii) Önceden belirlenen "kesinlik ≥ 0,95" eşik kuralı çok düşük eşik seçer ve gereksiz yanlış alarm üretir; 0,5 eşiği daha dengelidir (Y2 §8). (iii) k-NN katman başına ~23 sn ile en yavaş tahmin yapan modeldir.
 

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>PhishGuard · Proje Raporu</title>
+<style>
+@page { size: A4; margin: 22mm 21mm 20mm 21mm;
+  @top-right { content: "Veri Madenciliği (FET445) · Proje Raporu · PhishGuard"; font: 8pt Calibri, sans-serif; color: #777; }
+  @bottom-center { content: "Sayfa " counter(page) " / " counter(pages); font: 8pt Calibri, sans-serif; color: #777; } }
+body { font: 10.5pt/1.42 Calibri, "Segoe UI", sans-serif; color: #1c1c1c; margin: 0; }
+.ders { color: #17736b; font-weight: 700; font-size: 11pt; margin: 0; }
+h1 { color: #1f3864; font-size: 22pt; margin: 0 0 2pt; }
+.alt { font-size: 13pt; margin: 0 0 10pt; line-height: 1.3; }
+h2 { color: #1f3864; font-size: 14pt; margin: 18pt 0 6pt; padding-bottom: 2pt; border-bottom: 1pt solid #a9bbd3; break-after: avoid; }
+h3 { color: #1f3864; font-size: 11.5pt; margin: 11pt 0 3pt; break-after: avoid; }
+p { margin: 0 0 6pt; orphans: 3; widows: 3; }
+ul { margin: 0 0 7pt; padding-left: 16pt; } li { margin-bottom: 2.5pt; }
+table { border-collapse: collapse; width: 100%; font-size: 9pt; line-height: 1.28; margin: 3pt 0 10pt; }
+th { background: #1f3864; color: #fff; text-align: left; }
+th, td { border: .6pt solid #b8c6d8; padding: 3pt 5pt; vertical-align: top; }
+thead { display: table-header-group; } tr { break-inside: avoid; }
+.s { text-align: right; white-space: nowrap; }
+.kunye td:first-child { background: #edf2f7; font-weight: 700; width: 25%; }
+.son td { background: #eaf4ef; font-weight: 700; }
+.tb { font-size: 9pt; font-weight: 700; color: #1f3864; margin: 8pt 0 2pt; break-after: avoid; }
+figure { margin: 8pt auto 10pt; break-inside: avoid; }
+.kirp { overflow: hidden; } .kirp img { display: block; width: 100%; }
+figcaption { font-size: 9pt; color: #333; margin-top: 4pt; line-height: 1.3; }
+figcaption b { color: #1f3864; }
+.ozet { background: #f2f6fa; border: .6pt solid #b8c6d8; padding: 8pt 11pt; margin-top: 10pt; }
+.ozet p:last-child { margin: 0; }
+.ek { font-size: 8pt; } .ek td, .ek th { padding: 2pt 4pt; }
+.kay p { padding-left: 20pt; text-indent: -20pt; font-size: 9.5pt; overflow-wrap: anywhere; }
+.yeni { break-before: page; margin-top: 0; }
+code { font: 9pt Consolas, monospace; }
+.ekip { font-size: 8pt; } .ekip td, .ekip th { padding: 2pt 4pt; } .ekip .son td[rowspan] { background: none; font-weight: 400; }
+</style>
+</head>
+<body>
+
+<p class="ders">Veri Madenciliği (FET445)</p>
+<h1>Proje Raporu</h1>
+<p class="alt">PhishGuard: Yalnızca URL'ye bakarak oltalama (phishing) sitesi tespit edilebilir mi?</p>
+<table class="kunye">
+<tr><td>Ekip</td><td>Nehir Sevil (23040301072) · Yusuf Akıllı (23040301062)</td></tr>
+<tr><td>Rota</td><td>Sınıflandırma (ikili)</td></tr>
+<tr><td>Veri seti</td><td>PhiUSIIL Phishing URL Dataset [1], [2]</td></tr>
+<tr><td>GitHub deposu</td><td>https://github.com/Swalex196/PhishGuard</td></tr>
+<tr><td>Sunum videosu</td><td><!--VIDEO-->[YouTube bağlantısı eklenecek]<!--/VIDEO--></td></tr>
+</table>
+
+<div class="ozet">
+<p><b>Özet.</b> Bu projede, bir bağlantı açılmadan önce yalnızca URL metninden çıkarılan özniteliklerle oltalama sitelerinin ne kadar güvenilir tespit edilebildiğini ve sayfa içeriği eklendiğinde başarının ne kadar arttığını inceledik. 235.795 URL içeren PhiUSIIL veri setinde sekiz model ailesini ve iki öznitelik seçim tekniğini, alan adına göre gruplu bölme ve ortak beş katmanlı çapraz doğrulama (ÇD) ile karşılaştırdık.</p>
+<p>URL ve sayfa içeriğini birlikte kullanan en iyi model (AdaBoost, 40 öznitelik) 47.074 satırlık test kümesinde 6 hata yaptı (F1 = 0,99985). Yalnız URL kullanan sürümü de test PR-AUC = 0,9985 ile yüksek görünür. Ancak veri setindeki meşru URL'lerin tamamı <code>https://www.alanadi.uzantı</code> biçimindedir. Bu biçim farkı ortadan kaldırıldığında yalnız URL modellerinin PR-AUC değeri 0,26–0,33'e düşer; sayfa içeriği eklenen modeller 0,95–0,997'de kalır.</p>
+<p>Sonuç olarak yalnız URL'ye dayalı yüksek başarı büyük ölçüde verinin toplanma biçiminden kaynaklanmaktadır ve gerçek kullanıma genellenmemelidir.</p>
+</div>
+
+<h2>1. Araştırma sorusu</h2>
+<p>Oltalama siteleri, e-posta ve SMS ile gönderilen bağlantılar üzerinden kullanıcıların şifre ve kart bilgilerini çalmayı amaçlar. Bir koruma aracı uyarıyı iki aşamada verebilir: sayfa indirilmeden, yalnız adrese bakarak; ya da sayfa indirildikten sonra içeriğini de inceleyerek. İlki daha hızlı ve güvenlidir, ikincisi daha çok bilgi kullanır. Sorumuz şudur:</p>
+<p><b>Yalnızca URL metninden çıkarılan özniteliklerle oltalama siteleri ne kadar güvenilir tespit edilebilir; sayfa içeriği (HTML) öznitelikleri eklendiğinde başarı ne kadar artar?</b></p>
+<p>Soruyu iki yapılandırmayla ele aldık: <b>A</b> yalnız URL özniteliklerini, <b>B</b> ise URL ile sayfa içeriği özniteliklerini kullanır. Hedef değişken <code>phishing</code>'dir (1 = oltalama, 0 = meşru). Proje önerisinde A için üç başarı ölçütü belirledik: PR-AUC ≥ 0,95; kesinlik ≥ 0,95 iken duyarlılık ≥ 0,90; tüm modellerin çoğunluk sınıfı modelini açıkça geçmesi. Yanıt, tarayıcı eklentisi ve e-posta filtresi geliştiricilerinin “sayfayı indirmeden uyarı vermek yeterli mi?” kararıyla ilgilidir.</p>
+
+<h2>2. Arka plan</h2>
+<p>PhiUSIIL veri setini oluşturan Prasad ve Chandra, URL ve sayfa kaynak kodundan çıkarılan öznitelikleri benzerlik indeksi ve artımlı öğrenmeyle birleştiren bir tespit çerçevesi önermiştir [2]. Biz aynı veriyi farklı bir soruyla kullanıyoruz: yüksek skorun ne kadarı gerçek bir oltalama sinyalinden, ne kadarı verinin yapısından geliyor?</p>
+<p>Bu soru iki bilinen sorunla ilişkilidir. <b>Veri sızıntısı</b>, modelin gerçek kullanımda elde edilemeyecek bir bilgiden, örneğin etiketle hesaplanmış bir istatistikten yararlanmasıdır [3]. <b>Kısayol öğrenme</b> ise modelin asıl görev yerine, veri setinde sınıfla tesadüfen birlikte görülen bir ipucuna dayanmasıdır [4]. İki durumda da test skoru yüksek çıkar, ancak model yeni ortamda başarısız olabilir. Bu nedenle standart karşılaştırmaya bir sızıntı deneyi (§8.4) ve bir kısayol sağlamlığı deneyi (§9.2) ekledik.</p>
+
+<h2>3. Çalışmanın akışı</h2>
+<p>Ekip temizleme, ön işleme, bölme ve değerlendirme protokolünde ortak karar aldı. Ardından her üye farklı bir öznitelik seçim tekniği ve farklı model aileleriyle ayrı bir yol izledi. Sonuçlar aynı katmanlarda üretildiği için doğrudan karşılaştırılabilir.</p>
+<p class="tb">Tablo 1. Üyelerin modelleme yolları</p>
+<table>
+<thead><tr><th>Üye</th><th>Öznitelik seçimi</th><th>Temel modeller</th><th>Topluluk modelleri</th></tr></thead>
+<tr><td>Nehir Sevil</td><td>Filtre: ANOVA F-testi</td><td>Lojistik regresyon, Naive Bayes</td><td>Rastgele orman, histogram gradyan artırma (HGB)</td></tr>
+<tr><td>Yusuf Akıllı</td><td>Gömülü: Extra Trees önemi</td><td>Karar ağacı, k-NN</td><td>Extra Trees, AdaBoost</td></tr>
+</table>
+<p>Her iki üye de alt sınır olarak çoğunluk sınıfını tahmin eden kukla modeli kullandı.</p>
+
+<h2>4. Veri seti</h2>
+<h3>4.1 Kaynak</h3>
+<p>PhiUSIIL Phishing URL Dataset, UCI Machine Learning Repository'de CC BY 4.0 lisansıyla yayımlanmıştır [1]. Hazırlayanlar meşru ve oltalama URL'lerini toplamış, her sayfanın kaynak kodundan ve adresinden öznitelik çıkarmıştır [2]. Veri ilk kez Ağustos 2023'te yayımlanmış, URL'lerin çoğunun 2023'e ait olduğu belirtilmiştir [5]; bu kaynaklarda kesin bir toplama aralığı bulamadık. Her satır bir web sitesi URL'sini ve o URL'nin açtığı sayfanın özelliklerini temsil eder. Veri 235.795 satır ve 56 sütundan oluşur: 134.850 meşru (%57,2) ve 100.945 oltalama (%42,8). Orijinal etikette 1 meşru siteyi gösterir; yakalanmak istenen sınıf pozitif olsun diye hedefi <code>phishing = 1 − label</code> olarak yeniden kodladık.</p>
+<h3>4.2 Öznitelik türleri</h3>
+<p class="tb">Tablo 2. Sütunların türü ve projedeki rolü (tam veri sözlüğü Ek A'dadır)</p>
+<table>
+<thead><tr><th>Tür</th><th class="s">A: URL</th><th class="s">B'de eklenen: sayfa</th><th class="s">Dışarıda</th><th>Örnekler</th></tr></thead>
+<tr><td>Sayısal (sayım)</td><td class="s">11</td><td class="s">12</td><td class="s">0</td><td>URLLength, NoOfSubDomain, LineOfCode, NoOfJS</td></tr>
+<tr><td>Sayısal (sürekli)</td><td class="s">5</td><td class="s">2</td><td class="s">3</td><td>LetterRatioInURL, DomainTitleMatchScore</td></tr>
+<tr><td>İkili</td><td class="s">3</td><td class="s">14</td><td class="s">0</td><td>IsHTTPS, HasPasswordField, HasSocialNet</td></tr>
+<tr><td>Kategorik (nominal)</td><td class="s">1</td><td class="s">0</td><td class="s">0</td><td>TLD (695 kategori)</td></tr>
+<tr><td>Metin / kimlik</td><td class="s">0</td><td class="s">0</td><td class="s">4</td><td>FILENAME, URL, Domain, Title</td></tr>
+<tr class="son"><td>Toplam</td><td class="s">20</td><td class="s">28</td><td class="s">7</td><td>+ 1 hedef sütunu = 56</td></tr>
+</table>
+<h3>4.3 Veri kalitesi</h3>
+<ul>
+<li><b>Eksik değer:</b> yoktur; atama gerekmedi.</li>
+<li><b>Tekrarlar:</b> 425 tekrarlanan URL bulundu, hiçbirinde çelişkili etiket yok. Bunlar atıldı ve 235.370 satır kaldı.</li>
+<li><b>Aynı alan adı:</b> 5.526 alan adının birden fazla satırı var. Bu nedenle bölme alan adına göre gruplandı.</li>
+<li><b>Aykırı değerler:</b> sayım sütunları çok sağa çarpık. Örneğin <code>LargestLineLength</code> için medyan 1.090, en büyük değer 13.975.732. Bu değerler gerçek sayfalarda görülebileceği için silinmedi, log dönüşümüyle sıkıştırıldı.</li>
+<li><b>Hatalı işaretleme:</b> <code>http://</code> ile başlayan 493 URL'de <code>IsHTTPS</code> değeri 1'dir. Adresin içinde “https” geçmesi bu hatayı açıklayabilir. Sütun kaynaktaki haliyle bırakıldı.</li>
+<li><b>Tutarsız sayım:</b> <code>URLLength</code> meşru URL'lerin hepsinde gerçek uzunluktan 1 eksiktir, oltalamaların ise %48'inde gerçek uzunluğa eşittir. Bu küçük ölçüm farkı da sınıfla ilişkilidir.</li>
+<li><b>Hassas bilgi:</b> kişisel ya da hassas öznitelik yoktur. Bu nedenle alt grup kontrolünü URL biçimine göre yaptık (§9.3).</li>
+</ul>
+
+<h2>5. Keşifsel veri analizi</h2>
+<p>Hedefle ilgili analizler yalnızca eğitim kümesinde (188.296 satır) yapıldı.</p>
+<h3>5.1 Tek özniteliklerin ayırt ediciliği</h3>
+<p>Her özniteliğin tek başına ROC-AUC değerini hesapladık (Şekil 1). En ayırt edici sütun 0,996 ile <code>URLSimilarityIndex</code>'tir. Onu <code>LineOfCode</code> (0,991), <code>NoOfExternalRef</code> (0,988) ve <code>NoOfImage</code> (0,980) gibi sayfa içeriği sayımları izler. URL öznitelikleri tek başına belirgin biçimde daha zayıftır.</p>
+<figure style="width:72%"><div class="kirp"><img style="margin-top:-3.65%" src="figures/n1_tek_oznitelik_auc.png" alt="Tek öznitelik ROC-AUC çubuk grafiği"></div>
+<figcaption><b>Şekil 1.</b> Tek başına en ayırt edici 25 öznitelik (eğitim kümesi). Kesikli çizgi rastgele düzeyi gösterir.</figcaption></figure>
+<h3>5.2 Hedefi sızdıran sütunlar</h3>
+<p><code>URLSimilarityIndex</code> meşru URL'lerin tamamında tam 100'dür. “100'den küçükse oltalama” kuralı, hiçbir model eğitmeden kesinlik 1,000 ve duyarlılık 0,992 verir. Bu sütun ile <code>TLDLegitimateProb</code> ve <code>URLCharProb</code>, meşru URL'ler ya da tüm veri üzerinden hesaplanmış istatistiklerdir. Yeni bir URL için etiketten bağımsız hesaplanamayacakları için üçünü de ana modellerden çıkardık.</p>
+<h3>5.3 URL biçimi yanlılığı</h3>
+<p>Analizin en önemli bulgusu, sınıfların URL biçimiyle neredeyse tamamen ayrılmasıdır (Tablo 3). Meşru URL'lerin <b>tamamı</b> HTTPS kullanır, <code>www</code> ile başlar ve yol içermez. Oltalama URL'lerinin yalnızca %0,65'i bu biçimdedir.</p>
+<p class="tb">Tablo 3. URL biçimine göre sınıf dağılımı (eğitim kümesi)</p>
+<table>
+<thead><tr><th>Biçim</th><th class="s">Meşru</th><th class="s">Oltalama</th></tr></thead>
+<tr><td>https + www + yol yok</td><td class="s">107.880</td><td class="s">519</td></tr>
+<tr><td>Diğer tüm biçimler</td><td class="s">0</td><td class="s">79.897</td></tr>
+<tr class="son"><td>Toplam</td><td class="s">107.880</td><td class="s">80.416</td></tr>
+</table>
+<p>Gerçek hayatta meşru sitelerin alt sayfaları ve <code>www</code>'suz adresleri de vardır. Dolayısıyla bu ayrım oltalamanın doğasını değil, meşru URL'lerin toplanma biçimini yansıtır. Bu biçimdeki 108.399 URL'yi <b>zor alt küme</b> olarak tanımladık ve modelleri orada ayrıca sınadık (§9.2).</p>
+<h3>5.4 Dağılımlar, korelasyon ve TLD</h3>
+<p>Oltalama sayfaları belirgin biçimde daha sadedir: daha az satır, bağlantı, görsel ve betik içerir (Şekil 2). Bazı öznitelik çiftleri neredeyse aynı bilgiyi taşır; örneğin <code>NoOfDegitsInURL</code>–<code>DegitRatioInURL</code> için Spearman ρ = 0,997, <code>URLLength</code>–<code>NoOfLettersInURL</code> için ρ = 0,972. En sık 20 TLD satırların %81'ini kapsar ve oltalama oranları çok farklıdır: <code>.top</code> için %99,9, <code>.edu</code> için %0,3.</p>
+<figure style="width:90%"><div class="kirp"><img style="margin-top:-3.3%" src="figures/n1_dagilimlar.png" alt="Sekiz özniteliğin sınıflara göre kutu grafikleri"></div>
+<figcaption><b>Şekil 2.</b> Seçili özniteliklerin sınıflara göre dağılımı (üst sıra: URL, alt sıra: sayfa içeriği). Sayımlar log ölçeğindedir, aykırı değerler çizilmemiştir.</figcaption></figure>
+
+<h2>6. Veri hazırlığı ve öznitelik seçimi</h2>
+<h3>6.1 Ortak ön işleme</h3>
+<p class="tb">Tablo 4. Ön işleme adımları</p>
+<table>
+<thead><tr><th>Adım</th><th>Karar</th><th>Gerekçe</th></tr></thead>
+<tr><td>Sayım öznitelikleri</td><td>log1p + standartlaştırma</td><td>Çarpıklık; k-NN ve lojistik regresyonun ölçeğe duyarlılığı</td></tr>
+<tr><td>Oran öznitelikleri</td><td>Standartlaştırma</td><td>Ölçek birliği</td></tr>
+<tr><td>İkili öznitelikler</td><td>Olduğu gibi</td><td>Zaten 0/1</td></tr>
+<tr><td>TLD</td><td>En sık 20 değer + “diğer”, one-hot</td><td>Yüksek kardinalite; testte görülmeyen TLD'ler hata vermez</td></tr>
+<tr><td>Yeni öznitelik</td><td>Türetilmedi</td><td>Yol uzunluğu gibi türevler biçim kısayolunu güçlendirirdi</td></tr>
+</table>
+<p>Bu adımlardan sonra B yapılandırmasında 68 sütun (30 sayısal, 17 ikili, 21 TLD), A'da 40 sütun oluşur. Dönüşümler ve öznitelik seçimi tek bir scikit-learn [6] <code>Pipeline</code>'ı içindedir; her katmanda yalnızca eğitim kısmında öğrenilir.</p>
+<h3>6.2 Öznitelik seçimi</h3>
+<p><b>ANOVA F-testi (Nehir)</b> her özniteliği tek başına puanlar; hızlıdır ama etkileşimleri ve tekrar eden bilgiyi göremez. <b>Extra Trees önemi (Yusuf)</b> öznitelikleri birlikte değerlendirir; buna karşılık çok değerli sürekli özniteliklere doğru yanlı olabilir. İki teknikte de öznitelik sayısı k, {5, 10, 15, 20, 30, 40, 68} arasından önceden belirlenen kuralla seçildi: en iyi ÇD ortalamasının bir standart sapması içinde kalan en küçük k.</p>
+<p class="tb">Tablo 5. Öznitelik sayısına göre ÇD PR-AUC (ort.)</p>
+<table>
+<thead><tr><th>Teknik (değerlendiren model)</th><th class="s">k = 5</th><th class="s">10</th><th class="s">15</th><th class="s">20</th><th class="s">30</th><th class="s">40</th><th class="s">68</th><th class="s">Seçilen</th></tr></thead>
+<tr><td>ANOVA-F (lojistik regresyon)</td><td class="s">0,99798</td><td class="s">0,99941</td><td class="s">0,99995</td><td class="s">0,99999</td><td class="s"><b>1,00000</b></td><td class="s">1,00000</td><td class="s">1,00000</td><td class="s"><b>30</b></td></tr>
+<tr><td>Ağaç önemi (Extra Trees)</td><td class="s">0,99327</td><td class="s">0,99964</td><td class="s">0,99984</td><td class="s">0,99998</td><td class="s">0,99999</td><td class="s"><b>1,00000</b></td><td class="s">1,00000</td><td class="s"><b>40</b></td></tr>
+</table>
+<p>Seçimler kararlıdır: ANOVA-F aynı 30 özniteliği beş katmanın hepsinde seçti; ağaç öneminde 37 öznitelik beş katmanın hepsinde yer aldı (liste Ek B'de). Katmanların çoğunda seçilenlere bakıldığında ANOVA-F'nin 30 özniteliğinin tamamı ağaç öneminin 40 özniteliği içindedir (Jaccard 0,75).</p>
+
+<h2>7. Modeller</h2>
+<p>Doğrusal, olasılıksal, uzaklık tabanlı ve ağaç tabanlı yaklaşımları karşılaştırmak için sekiz model ailesi seçtik. Topluluk yöntemlerinden rastgele orman [7] ve Extra Trees [8] birçok ağacın ortalamasını alır; AdaBoost [9] ve HGB ise ağaçları sırayla, önceki hataları düzeltecek biçimde ekler.</p>
+<p class="tb">Tablo 6. Hiperparametre ızgaraları ve seçilen değerler (seçilmiş öznitelik kümesi)</p>
+<table>
+<thead><tr><th>Model</th><th>Aranan değerler</th><th>Seçilen</th></tr></thead>
+<tr><td>Lojistik regresyon</td><td>C ∈ {0,01; 0,1; 1; 10; 100}; class_weight ∈ {yok, dengeli}</td><td>C = 100; dengeli</td></tr>
+<tr><td>Naive Bayes</td><td>var_smoothing ∈ {1e-9, 1e-6, 1e-3}</td><td>1e-3</td></tr>
+<tr><td>Rastgele orman (300 ağaç)</td><td>max_depth ∈ {20, sınırsız}; min_samples_leaf ∈ {1, 5}; class_weight ∈ {yok, dengeli}</td><td>sınırsız; 1; yok</td></tr>
+<tr><td>HGB</td><td>learning_rate ∈ {0,05; 0,1}; max_leaf_nodes ∈ {15, 63}</td><td>0,1; 15</td></tr>
+<tr><td>Karar ağacı</td><td>max_depth ∈ {5, 8, 12, 16, sınırsız}; min_samples_leaf ∈ {1, 20, 100}; class_weight ∈ {yok, dengeli}</td><td>12; 20; dengeli</td></tr>
+<tr><td>k-NN</td><td>n_neighbors ∈ {5, 15, 31, 61}; weights ∈ {uniform, distance}</td><td>61; distance</td></tr>
+<tr><td>Extra Trees (300 ağaç)</td><td>max_depth ∈ {20, sınırsız}; min_samples_leaf ∈ {1, 5}; class_weight ∈ {yok, dengeli}</td><td>sınırsız; 1; dengeli</td></tr>
+<tr><td>AdaBoost (100 ağaç)</td><td>taban ağaç max_depth ∈ {1, 2, 3}; learning_rate ∈ {0,5; 1,0}</td><td>3; 0,5</td></tr>
+</table>
+<p>Süre nedeniyle karar ağacının ayarı 50.000, k-NN ve topluluk modellerinin ayarı 30.000 satırlık tabakalı alt örneklemde yapıldı. Seçilen ayarların tamamı tüm eğitim verisinde, beş katmanda değerlendirildi. k-NN'de seçilen 61, ızgaranın üst sınırıdır; daha büyük değerler denenmedi.</p>
+
+<h2>8. Değerlendirme ve model karşılaştırması</h2>
+<h3>8.1 Protokol</h3>
+<ul>
+<li><b>Bölme:</b> verinin %20'si (47.074 satır) test kümesi olarak ayrıldı. Bölme alan adına göre gruplu ve tabakalıdır; eğitim ile test arasında ortak alan adı yoktur.</li>
+<li><b>Çapraz doğrulama:</b> eğitim kümesinde beş katmanlı, gruplu ve tabakalı ÇD. Tüm modeller aynı katmanları kullanır.</li>
+<li><b>Ölçütler:</b> birincil ölçüt PR-AUC'dir, çünkü oltalama sınıfına odaklanır ve eşikten bağımsızdır; dengesiz veride ROC eğrisinden daha bilgilendiricidir [10]. ROC-AUC, F1 ve duyarlılık da raporlanır. Aksi belirtilmedikçe eşik 0,5'tir.</li>
+<li><b>Sınıf dengesi:</b> oran %57–%43 olduğu için yeniden örnekleme yapılmadı; <code>class_weight</code>, destekleyen modellerin ızgarasında denendi (Tablo 6).</li>
+<li><b>Son model kuralı:</b> en yüksek ÇD PR-AUC'nin bir standart sapması içindeki modellerden en az öznitelikli, eşitlikte en hızlı eğitilen.</li>
+<li><b>Test kümesi:</b> model seçiminde kullanılmadı. Üzerinde yalnız üç model ölçüldü: iki üyenin son modelleri ve genel en iyi modelin A sürümü. Hata analizi ve permütasyon önemi, bu ölçümlerden sonra betimleyici amaçla aynı kümede yapıldı.</li>
+</ul>
+<h3>8.2 Ekip karşılaştırması</h3>
+<p class="tb">Tablo 7. Ekip tablosu: B yapılandırmasında tüm modeller (5 katmanlı ÇD, ort. ± ss; son modellerde test skoru)</p>
+<table class="ekip">
+<thead><tr><th>Üye</th><th>Seçim yolu (n)</th><th>Model</th><th class="s">PR-AUC</th><th class="s">ROC-AUC</th><th class="s">F1</th><th class="s">Duyarlılık</th></tr></thead>
+<tr><td>Ortak</td><td>Yok</td><td>Kukla (çoğunluk)</td><td class="s">0,42707 ± 0,00001</td><td class="s">0,50000 ± 0,00000</td><td class="s">0,00000 ± 0,00000</td><td class="s">0,00000 ± 0,00000</td></tr>
+<tr><td rowspan="8">Nehir</td><td>Tümü (68)</td><td>Naive Bayes</td><td class="s">0,99646 ± 0,00025</td><td class="s">0,99833 ± 0,00011</td><td class="s">0,98863 ± 0,00084</td><td class="s">0,98162 ± 0,00139</td></tr>
+<tr><td>ANOVA-F (30)</td><td>Naive Bayes</td><td class="s">0,99834 ± 0,00042</td><td class="s">0,99923 ± 0,00016</td><td class="s">0,99393 ± 0,00066</td><td class="s">0,99045 ± 0,00168</td></tr>
+<tr><td>Tümü (68)</td><td>Lojistik regresyon</td><td class="s">1,00000 ± 0,00001</td><td class="s">1,00000 ± 0,00001</td><td class="s">0,99978 ± 0,00009</td><td class="s">0,99965 ± 0,00016</td></tr>
+<tr><td>ANOVA-F (30)</td><td>Lojistik regresyon</td><td class="s">1,00000 ± 0,00000</td><td class="s">1,00000 ± 0,00000</td><td class="s">0,99977 ± 0,00009</td><td class="s">0,99970 ± 0,00009</td></tr>
+<tr><td>Tümü (68)</td><td>Rastgele orman</td><td class="s">1,00000 ± 0,00000</td><td class="s">1,00000 ± 0,00000</td><td class="s">0,99985 ± 0,00006</td><td class="s">0,99976 ± 0,00011</td></tr>
+<tr><td>ANOVA-F (30)</td><td>Rastgele orman</td><td class="s">1,00000 ± 0,00000</td><td class="s">1,00000 ± 0,00000</td><td class="s">0,99949 ± 0,00026</td><td class="s">0,99912 ± 0,00045</td></tr>
+<tr><td>Tümü (68)</td><td>HGB</td><td class="s">1,00000 ± 0,00000</td><td class="s">1,00000 ± 0,00000</td><td class="s">0,99990 ± 0,00003</td><td class="s">0,99985 ± 0,00006</td></tr>
+<tr class="son"><td>ANOVA-F (30)</td><td>HGB (son model)</td><td class="s">1,00000 ± 0,00000<br>test: 1,00000</td><td class="s">1,00000 ± 0,00000<br>test: 1,00000</td><td class="s">0,99965 ± 0,00017<br>test: 0,99983</td><td class="s">0,99937 ± 0,00037<br>test: 0,99970</td></tr>
+<tr><td rowspan="8">Yusuf</td><td>Tümü (68)</td><td>Karar ağacı</td><td class="s">0,99952 ± 0,00011</td><td class="s">0,99965 ± 0,00004</td><td class="s">0,99749 ± 0,00085</td><td class="s">0,99731 ± 0,00117</td></tr>
+<tr><td>Ağaç önemi (40)</td><td>Karar ağacı</td><td class="s">0,99917 ± 0,00046</td><td class="s">0,99918 ± 0,00076</td><td class="s">0,99731 ± 0,00079</td><td class="s">0,99756 ± 0,00148</td></tr>
+<tr><td>Tümü (68)</td><td>k-NN</td><td class="s">0,99992 ± 0,00003</td><td class="s">0,99993 ± 0,00002</td><td class="s">0,99835 ± 0,00027</td><td class="s">0,99741 ± 0,00051</td></tr>
+<tr><td>Ağaç önemi (40)</td><td>k-NN</td><td class="s">0,99995 ± 0,00003</td><td class="s">0,99996 ± 0,00003</td><td class="s">0,99857 ± 0,00031</td><td class="s">0,99764 ± 0,00045</td></tr>
+<tr><td>Tümü (68)</td><td>Extra Trees</td><td class="s">1,00000 ± 0,00000</td><td class="s">1,00000 ± 0,00000</td><td class="s">0,99972 ± 0,00005</td><td class="s">0,99950 ± 0,00014</td></tr>
+<tr><td>Ağaç önemi (40)</td><td>Extra Trees</td><td class="s">1,00000 ± 0,00000</td><td class="s">1,00000 ± 0,00000</td><td class="s">0,99975 ± 0,00006</td><td class="s">0,99958 ± 0,00011</td></tr>
+<tr><td>Tümü (68)</td><td>AdaBoost</td><td class="s">1,00000 ± 0,00000</td><td class="s">1,00000 ± 0,00000</td><td class="s">0,99994 ± 0,00003</td><td class="s">0,99989 ± 0,00005</td></tr>
+<tr class="son"><td>Ağaç önemi (40)</td><td>AdaBoost (son model)</td><td class="s">1,00000 ± 0,00000<br>test: 1,00000</td><td class="s">1,00000 ± 0,00000<br>test: 1,00000</td><td class="s">0,99992 ± 0,00005<br>test: 0,99985</td><td class="s">0,99985 ± 0,00009<br>test: 0,99975</td></tr>
+</table>
+<p>1,00000 değerleri yuvarlanmıştır; modeller az da olsa hata yapar. Farkları görünür kılmak için Şekil 3 hatayı (1 − PR-AUC) log ölçeğinde gösterir.</p>
+<figure><div class="kirp"><img style="margin-top:-3.3%" src="figures/y2_ekip_karsilastirma.png" alt="Modellerin PR-AUC hatası, log ölçek"></div>
+<figcaption><b>Şekil 3.</b> Tüm modellerin PR-AUC hatası (ÇD ort. ± ss; düşük olan iyidir). Grafikte 10⁻⁶'nın altındaki hatalar 10⁻⁶ olarak çizilmiştir.</figcaption></figure>
+<ul>
+<li><b>Model aileleri:</b> tüm modeller kukla modelin çok üzerindedir. Topluluk modelleri ve lojistik regresyon en iyi gruptur. Naive Bayes en zayıf modeldir; korelasyonlu sayımlar koşullu bağımsızlık varsayımını bozar.</li>
+<li><b>Öznitelik seçimi:</b> 68 sütundan 30 ya da 40'a inmek PR-AUC'yi pratikte düşürmedi. Naive Bayes seçimden kazanç sağladı (+0,0019); karar ağacındaki küçük düşüş (−0,0004) katmanlar arası değişkenliğin içindedir. 0,5 eşiğindeki F1'de ise HGB ve rastgele orman tüm özniteliklerle biraz daha iyidir.</li>
+<li><b>Aşırı öğrenme:</b> eğitim ile ÇD PR-AUC'si arasındaki fark tüm modellerde 0,001'in altındadır; en büyük fark karar ağacındadır (0,0007). Sınırlandırılmamış tek ağaçta ise ezberleme görülür: derinlik 8'den sonra eğitim hatası düşmeye devam ederken doğrulama hatası düşmez (Şekil 4).</li>
+<li><b>Süre:</b> k-NN katman başına yaklaşık 23 saniye ile en yavaş tahmin yapan modeldir.</li>
+</ul>
+<figure style="width:58%"><div class="kirp"><img style="margin-top:-4.6%" src="figures/y1_agac_derinlik.png" alt="Karar ağacında derinliğe göre eğitim ve doğrulama hatası"></div>
+<figcaption><b>Şekil 4.</b> Karar ağacında derinlik ve aşırı öğrenme (tek katman).</figcaption></figure>
+<h3>8.3 Son modeller ve test sonuçları</h3>
+<p class="tb">Tablo 8. Test kümesi sonuçları (eşik 0,5)</p>
+<table>
+<thead><tr><th>Model</th><th>Yapılandırma</th><th class="s">PR-AUC</th><th class="s">ROC-AUC</th><th class="s">F1</th><th class="s">Duyarlılık</th><th class="s">Kesinlik</th></tr></thead>
+<tr><td>HGB, ANOVA-F (30)</td><td>B: URL + sayfa</td><td class="s">1,00000</td><td class="s">1,00000</td><td class="s">0,99983</td><td class="s">0,99970</td><td class="s">0,99995</td></tr>
+<tr class="son"><td>AdaBoost, ağaç önemi (40)</td><td>B: URL + sayfa</td><td class="s">1,00000</td><td class="s">1,00000</td><td class="s">0,99985</td><td class="s">0,99975</td><td class="s">0,99995</td></tr>
+<tr><td>AdaBoost (40 sütunun tümü)</td><td>A: yalnız URL</td><td class="s">0,99849</td><td class="s">0,99836</td><td class="s">0,99349</td><td class="s">0,99135</td><td class="s">0,99565</td></tr>
+</table>
+<p>Kurala göre genel en iyi model AdaBoost'tur. Ancak iki son model arasındaki ÇD PR-AUC farkı milyonda birin altındadır ve testte hata sayıları 6'ya karşı 7'dir; bu ölçütlerle pratikte eşittirler. HGB daha az öznitelik kullanır ve ÇD'de katman başına yaklaşık 4 saniyede eğitilir (AdaBoost: 116 saniye). AdaBoost'u ayıran asıl üstünlük, §9.2'deki zor alt kümede daha sağlam olmasıdır.</p>
+<h3>8.4 Sızıntı deneyi</h3>
+<p>§5.2'deki üç sütunu çıkarma kararının etkisini ölçmek için lojistik regresyonu bu sütunlar dahilken yeniden eğittik. A yapılandırmasında PR-AUC 0,99912'den 0,99995'e çıktı; yani hata yaklaşık 17 kat azalmış göründü (Şekil 5). B'de skor zaten tavana yakın olduğu için kazanç çok küçüktür. Bu iyileşme gerçek bir tespit yeteneği değildir, çünkü söz konusu bilgi yeni bir URL için elde edilemez.</p>
+<figure style="width:58%"><div class="kirp"><img style="margin-top:-4.3%" src="figures/n3_sizinti_ablasyon.png" alt="Sızıntılı sütunlar dahil ve hariç PR-AUC hatası"></div>
+<figcaption><b>Şekil 5.</b> Sızıntılı sütunların lojistik regresyon hatasına etkisi (ÇD ort. ± ss, log ölçek).</figcaption></figure>
+
+<h2>9. Araştırma sorusunun yanıtı</h2>
+<h3>9.1 Tüm veride yalnız URL ile URL + sayfa</h3>
+<p>Son modelleri aynı hiperparametrelerle A yapılandırmasında yeniden değerlendirdik. B her iki modelde ve beş katmanın hepsinde daha iyidir, fakat fark küçük görünür.</p>
+<p class="tb">Tablo 9. A ve B karşılaştırması (ÇD ort.)</p>
+<table>
+<thead><tr><th>Model</th><th>Ölçüt</th><th class="s">A: yalnız URL</th><th class="s">B: URL + sayfa</th><th class="s">B − A (ort. ± ss)</th></tr></thead>
+<tr><td rowspan="2">HGB</td><td>PR-AUC</td><td class="s">0,99908</td><td class="s">1,00000</td><td class="s">+0,00091 ± 0,00016</td></tr>
+<tr><td>Duyarlılık</td><td class="s">0,99413</td><td class="s">0,99937</td><td class="s">+0,00524 ± 0,00057</td></tr>
+<tr><td rowspan="2">AdaBoost</td><td>PR-AUC</td><td class="s">0,99866</td><td class="s">1,00000</td><td class="s">+0,00134 ± 0,00018</td></tr>
+<tr><td>Duyarlılık</td><td class="s">0,99110</td><td class="s">0,99985</td><td class="s">+0,00875 ± 0,00086</td></tr>
+</table>
+<p>Öneride belirlenen ölçütlerin tümü test kümesinde sağlandı: A için PR-AUC 0,9985'tir (hedef ≥ 0,95). Kesinlik ≥ 0,95 koşuluyla ÇD tahminlerinden seçilen eşikte test kesinliği 0,960, duyarlılığı 0,995'tir (hedef ≥ 0,90). En zayıf gerçek model bile (0,9965) kukla modelin (0,427) çok üzerindedir. Bir sonraki deney, bu sonucun neden iyimser olduğunu gösterir.</p>
+<h3>9.2 URL biçimi kısayolu kaldırıldığında</h3>
+<p>Modelleri yalnızca zor alt kümede, yani tüm URL'lerin aynı biçimde olduğu 108.399 satırda (519 oltalama) aynı katmanlarla eğitip değerlendirdik. Burada rastgele bir modelin PR-AUC değeri yaklaşık 0,005'tir.</p>
+<p class="tb">Tablo 10. Zor alt kümede eğitilen ve değerlendirilen modeller (ÇD ort. ± ss)</p>
+<table>
+<thead><tr><th>Model</th><th>Yapılandırma</th><th class="s">PR-AUC</th><th class="s">Duyarlılık</th></tr></thead>
+<tr><td rowspan="2">HGB</td><td>A: yalnız URL</td><td class="s">0,2618 ± 0,0804</td><td class="s">0,2533</td></tr>
+<tr><td>B: URL + sayfa</td><td class="s">0,9497 ± 0,0437</td><td class="s">0,9529</td></tr>
+<tr><td rowspan="2">AdaBoost</td><td>A: yalnız URL</td><td class="s">0,3338 ± 0,0620</td><td class="s">0,2453</td></tr>
+<tr><td>B: URL + sayfa</td><td class="s">0,9965 ± 0,0066</td><td class="s">0,9848</td></tr>
+</table>
+<figure style="width:88%"><div class="kirp"><img style="margin-top:-4.1%" src="figures/y2_zor_pr_egrileri.png" alt="Zor alt kümede kesinlik-duyarlılık eğrileri"></div>
+<figcaption><b>Şekil 6.</b> Zor alt kümede kesinlik–duyarlılık eğrileri. Yalnız URL ile (sol) kesinlik hızla düşer; sayfa içeriğiyle (sağ) yüksek kalır.</figcaption></figure>
+<p>Yalnız URL modelleri rastgele düzeyin üzerindedir, yani URL'de biçimden bağımsız bir miktar sinyal vardır. Ancak oltalamaların yaklaşık dörtte üçünü kaçırırlar ve 0,95 hedefinin çok altında kalırlar.</p>
+<p><b>Yanıt:</b> Bu veri setinde yalnız URL ile elde edilen yaklaşık 0,999'luk PR-AUC'nin büyük kısmı URL biçimi kısayolundan gelir. Aynı biçimdeki URL'leri ayırmak için sayfa içeriği gereklidir; katkısı tüm veride 0,001 düzeyinde görünürken zor alt kümede 0,66–0,69 PR-AUC'dir.</p>
+<h3>9.3 Hata analizi</h3>
+<figure style="width:78%"><div class="kirp"><img style="margin-top:-5.4%" src="figures/y2_karisiklik.png" alt="B ve A için karışıklık matrisleri"></div>
+<figcaption><b>Şekil 7.</b> AdaBoost'un test kümesi karışıklık matrisleri: B (sol) ve A (sağ).</figcaption></figure>
+<p>B modeli testte 1 yanlış alarm verdi ve 5 oltalamayı kaçırdı. A modelinde bu sayılar 87 ve 174'tür. A'nın 87 yanlış alarmının tamamı zor alt kümededir; bu alt kümedeki 124 oltalamanın 94'ünü (%76) kaçırdı. B ise yalnız 3'ünü kaçırdı.</p>
+<p>A'nın tipik hatası, <code>https://www.alanadi.uzantı</code> biçimindeki oltalama adreslerini meşru sanmasıdır. B bunları sayfa içeriğinden yakalar: incelenen örneklerde sayfa 2–11 satırdır ve hiç dış bağlantı içermez. B'nin kaçırdığı beş oltalama sayfası ise 149–1.122 satırla daha doludur ve olasılıkları 0,38–0,50 arasında, yani eşiğe yakındır.</p>
+<h3>9.4 Modeller neye bakıyor?</h3>
+<p>Permütasyon önemi, bir öznitelik karıştırıldığında PR-AUC'nin ne kadar düştüğünü ölçer (Şekil 8). A modeli büyük ölçüde <code>IsHTTPS</code>'e (düşüş ≈ 0,27) ve özel karakter sayısına dayanır; ikisi de URL biçimi kısayolunun parçasıdır. B'de de ilk sırada <code>IsHTTPS</code>, ikinci sırada <code>LineOfCode</code> vardır, fakat düşüşler 0,001 ve altındadır. Bu, B'de özniteliklerin birbirini yedeklediğini gösterir. Aynı zamanda B'nin de mümkün olduğunda kısayolu kullandığına işaret eder; bu nedenle asıl kanıt §9.2'deki kısayolsuz deneydir.</p>
+<figure><div class="kirp"><img style="margin-top:-3.8%" src="figures/y2_permutasyon.png" alt="B ve A için permütasyon önemleri"></div>
+<figcaption><b>Şekil 8.</b> AdaBoost için permütasyon önemi (testten 10.000 satır). İki grafiğin yatay eksen ölçekleri farklıdır.</figcaption></figure>
+<h3>9.5 Karar eşiği</h3>
+<p>Öneride “kesinlik ≥ 0,95 iken en yüksek duyarlılık” kuralını koymuştuk. Modeller sınıfları çok iyi ayırdığı için kural gereğinden düşük eşikler seçti. B modelinde eşik 0,275 olunca kaçan oltalama 5'ten 0'a indi, fakat yanlış alarm 1'den 894'e çıktı ve F1 0,99985'ten 0,97825'e düştü. Sık yanlış alarm kullanıcının uyarıları görmezden gelmesine yol açabileceği için bu veride 0,5 eşiği daha dengelidir. Eşik, sabit bir kesinlik sınırı yerine yanlış alarm ile kaçan oltalamanın maliyetine göre seçilmelidir.</p>
+
+<h3>9.6 Demo: aynı site, iki farklı yanıt</h3>
+<p>Bulguyu elle denenebilir kılmak için, yazılan adresi açmadan yalnız metnine bakarak tahmin veren yerel bir sayfa hazırladık (<code>demo/</code>). Model, A yapılandırmasındaki AdaBoost'un aynı hiperparametrelerle eğitilmiş halidir; öznitelikler veri setinden okunmaz, URL metninden hesaplanır (ÇD PR-AUC 0,9984 ± 0,0002). Model <code>https://www.wikipedia.org</code> için 0,29 skorla “meşru”, aynı sitenin makalesi <code>https://tr.wikipedia.org/wiki/Oltalama</code> için 0,68 ile “oltalama” der. Uydurma <code>http://hesap-dogrula.example/giris.php?id=48213</code> adresi 0,86 ile yakalanır, ama <code>https://www.hesap-dogrula.example</code> biçiminde yazılınca 0,43 ile “meşru” sayılır. Bunlar tek tek örneklerdir, ölçüm değildir; §9.2'deki kısayolun nasıl göründüğünü gösterir.</p>
+<h3>9.7 İşe yaramayan denemeler</h3>
+<ul>
+<li>Sızıntılı üç sütun skoru yapay olarak yükseltti ve çıkarıldı (§8.4).</li>
+<li>Ağaç önemi için k seçiminde önce tek karar ağacı kullandık. Katmanlar arası oynaklığı yüzünden kural 68 sütunun tamamını seçti; bu yüzden Extra Trees'e geçtik.</li>
+<li>Önceden konan eşik kuralı gereğinden çok yanlış alarm üretti (§9.5).</li>
+<li>k-NN iyi skor verdi, fakat tahmin süresi anlık uyarı için uzundur (§8.2).</li>
+<li>Yalnız URL ile tespit, biçim kısayolu kaldırılınca başarısız oldu (§9.2).</li>
+</ul>
+
+<h2>10. Sınırlılıklar</h2>
+<ul>
+<li><b>Meşru URL'ler temsili değil.</b> Tamamı HTTPS kullanan ana sayfalardır. A için raporlanan genel skorlar iyimserdir; model, meşru bir sitenin alt sayfasını oltalama sanabilir.</li>
+<li><b>Sayfa içeriği de toplama biçiminden etkilenmiş olabilir.</b> Eğitim kümesindeki oltalama sayfalarının %46'sı en çok 10 satırdır, zor alt kümede bu oran %71'dir; meşru sayfaların hiçbiri 20 satır veya daha kısa değildir. Bu sayfaların bir kısmı, veri toplanırken kapatılmış ya da boş dönen siteler olabilir. Öyleyse B kısmen “sayfa yayında mı?” sorusunu öğrenmiştir. Bunu elimizdeki veriyle doğrulayamadık.</li>
+<li><b>Zor alt kümede az oltalama var.</b> 519 örnek nedeniyle katmanlar arası değişkenlik yüksektir; standart sapmalar bu yüzden raporlanmıştır.</li>
+<li><b>Zaman boyutu yok.</b> Oltalama teknikleri değiştikçe başarı düşebilir; modeli daha yeni veriyle sınamadık.</li>
+<li><b>Gerçek yaygınlık farklıdır.</b> Veride oltalama oranı %43'tür. Gerçek trafikte bu oran çok daha düşük olacağı için aynı modelin kesinliği de düşer.</li>
+<li><b>Öznitelik hataları.</b> <code>IsHTTPS</code> bazı satırlarda yanlıştır (§4.3); rapordaki modellerde öznitelikleri yeniden hesaplamadık.</li>
+</ul>
+
+<h2>11. Sonuç</h2>
+<p>PhiUSIIL verisinde URL ile sayfa içeriğini birlikte kullanan modeller neredeyse hatasızdır ve öznitelik sayısı 68'den 30–40'a indirildiğinde de öyle kalır. Yalnız URL kullanan modeller de önerideki hedefleri sağlar; fakat bu başarı büyük ölçüde meşru URL'lerin tek bir biçimde toplanmış olmasına dayanır. Biçim farkı kaldırıldığında yalnız URL modelleri oltalamaların yaklaşık dörtte üçünü kaçırır.</p>
+<p>Bir geliştirici için sonuç şudur: yalnız URL'ye bakan bir model bu veriye dayanarak tek başına koruma aracı olarak kullanılmamalı, en fazla ön eleme olarak düşünülmelidir. Sonraki adımlar, meşru sitelerin alt sayfalarını ve <code>www</code>'suz adreslerini içeren bir veri toplamak, boş ya da kapatılmış sayfaları ayıklayıp B'yi yeniden sınamak ve modeli daha yeni tarihli URL'lerde test etmektir.</p>
+
+<h2>Katkı beyanı</h2>
+<ul>
+<li><b>Nehir Sevil:</b> veri edinme, veri sözlüğü, veri kalitesi, ortak temizleme, ön işleme ve bölme; keşifsel veri analizi; ANOVA-F seçimi ile lojistik regresyon, Naive Bayes, rastgele orman ve HGB modelleri; sızıntı deneyi.</li>
+<li><b>Yusuf Akıllı:</b> ortak değerlendirme protokolü ve grafik araçları; ağaç önemi seçimi ile karar ağacı, k-NN, Extra Trees ve AdaBoost modelleri; ekip karşılaştırması, A–B analizi, kısayol sağlamlığı ve hata analizi.</li>
+</ul>
+
+<h2>Yeniden üretilebilirlik</h2>
+<p>Kod Python 3.12 ile test edilmiştir ve rastgelelik <code>SEED = 42</code> ile sabitlenmiştir. <code>pip install -r requirements.txt</code> ve ardından <code>python tum_notebooklari_calistir.py</code> komutu veriyi UCI'den indirir ve beş notebook'u sırayla çalıştırır (20 çekirdekte yaklaşık 45 dakika).</p>
+
+<h2 class="yeni">Kaynakça</h2>
+<div class="kay">
+<p>[1] A. Prasad ve S. Chandra, “PhiUSIIL Phishing URL (Website),” UCI Machine Learning Repository, 2024. [Çevrimiçi]. Erişim: https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset</p>
+<p>[2] A. Prasad ve S. Chandra, “PhiUSIIL: A diverse security profile empowered phishing URL detection framework based on similarity index and incremental learning,” <i>Computers &amp; Security</i>, cilt 136, Makale no. 103545, 2024, doi: 10.1016/j.cose.2023.103545.</p>
+<p>[3] S. Kaufman, S. Rosset, C. Perlich ve O. Stitelman, “Leakage in data mining: Formulation, detection, and avoidance,” <i>ACM Transactions on Knowledge Discovery from Data</i>, cilt 6, sayı 4, Makale no. 15, 2012.</p>
+<p>[4] R. Geirhos vd., “Shortcut learning in deep neural networks,” <i>Nature Machine Intelligence</i>, cilt 2, ss. 665–673, 2020.</p>
+<p>[5] A. Prasad ve S. Chandra, “PhiUSIIL Phishing URL Dataset,” Mendeley Data, V1, 2023, doi: 10.17632/shwpxscxy2.1.</p>
+<p>[6] F. Pedregosa vd., “Scikit-learn: Machine learning in Python,” <i>Journal of Machine Learning Research</i>, cilt 12, ss. 2825–2830, 2011.</p>
+<p>[7] L. Breiman, “Random forests,” <i>Machine Learning</i>, cilt 45, sayı 1, ss. 5–32, 2001.</p>
+<p>[8] P. Geurts, D. Ernst ve L. Wehenkel, “Extremely randomized trees,” <i>Machine Learning</i>, cilt 63, sayı 1, ss. 3–42, 2006.</p>
+<p>[9] Y. Freund ve R. E. Schapire, “A decision-theoretic generalization of on-line learning and an application to boosting,” <i>Journal of Computer and System Sciences</i>, cilt 55, sayı 1, ss. 119–139, 1997.</p>
+<p>[10] T. Saito ve M. Rehmsmeier, “The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets,” <i>PLoS ONE</i>, cilt 10, sayı 3, e0118432, 2015.</p>
+</div>
+
+<h2 style="break-before:page">Ek A. Veri sözlüğü</h2>
+<p>Hiçbir sütunda eksik değer yoktur. Rol: A = URL özniteliği, B = sayfa içeriği özniteliği.</p>
+<table class="ek"><thead><tr><th>Sütun</th><th>Açıklama</th><th>Tür</th><th>Birim / kategoriler</th><th>Eksik %</th><th>Rol</th></tr></thead>
+<tr><td>FILENAME</td><td>Kaynak HTML dosyasının adı</td><td>metin</td><td>metin (ör. 521848.txt)</td><td class="s">0</td><td>dışarıda (kimlik)</td></tr>
+<tr><td>URL</td><td>Web sitesinin tam adresi</td><td>metin</td><td>metin</td><td class="s">0</td><td>dışarıda (kimlik)</td></tr>
+<tr><td>URLLength</td><td>URL&#x27;deki karakter sayısı</td><td>sayısal (sayım)</td><td>karakter, 13–6097</td><td class="s">0</td><td>A</td></tr>
+<tr><td>Domain</td><td>Alan adı (host)</td><td>metin</td><td>metin</td><td class="s">0</td><td>dışarıda (kimlik)</td></tr>
+<tr><td>DomainLength</td><td>Alan adındaki karakter sayısı</td><td>sayısal (sayım)</td><td>karakter</td><td class="s">0</td><td>A</td></tr>
+<tr><td>IsDomainIP</td><td>Alan adı yerine IP adresi kullanılıyor mu</td><td>ikili</td><td>0/1</td><td class="s">0</td><td>A</td></tr>
+<tr><td>TLD</td><td>Üst düzey alan adı (com, org, ru, ...)</td><td>kategorik (nominal)</td><td>695 kategori</td><td class="s">0</td><td>A</td></tr>
+<tr><td>URLSimilarityIndex</td><td>URL&#x27;nin meşru URL listesine benzerlik indeksi</td><td>sayısal (sürekli)</td><td>0–100</td><td class="s">0</td><td>dışarıda (sızıntı)</td></tr>
+<tr><td>CharContinuationRate</td><td>URL&#x27;de aynı türde (harf/rakam/özel) ardışık karakter oranı</td><td>sayısal (sürekli)</td><td>oran, 0–1</td><td class="s">0</td><td>A</td></tr>
+<tr><td>TLDLegitimateProb</td><td>TLD&#x27;nin meşru sitelerde görülme olasılığı (tüm veriden)</td><td>sayısal (sürekli)</td><td>olasılık, 0–1</td><td class="s">0</td><td>dışarıda (sızıntı)</td></tr>
+<tr><td>URLCharProb</td><td>URL karakterlerinin meşru URL&#x27;lerdeki ortalama olasılığı (tüm veriden)</td><td>sayısal (sürekli)</td><td>olasılık, 0–1</td><td class="s">0</td><td>dışarıda (sızıntı)</td></tr>
+<tr><td>TLDLength</td><td>TLD&#x27;nin karakter sayısı</td><td>sayısal (sayım)</td><td>karakter</td><td class="s">0</td><td>A</td></tr>
+<tr><td>NoOfSubDomain</td><td>Alt alan adı sayısı</td><td>sayısal (sayım)</td><td>sayı</td><td class="s">0</td><td>A</td></tr>
+<tr><td>HasObfuscation</td><td>URL&#x27;de gizleme (ör. %xx kodlama) var mı</td><td>ikili</td><td>0/1</td><td class="s">0</td><td>A</td></tr>
+<tr><td>NoOfObfuscatedChar</td><td>Gizlenmiş karakter sayısı</td><td>sayısal (sayım)</td><td>sayı</td><td class="s">0</td><td>A</td></tr>
+<tr><td>ObfuscationRatio</td><td>Gizlenmiş karakterlerin URL uzunluğuna oranı</td><td>sayısal (sürekli)</td><td>oran, 0–1</td><td class="s">0</td><td>A</td></tr>
+<tr><td>NoOfLettersInURL</td><td>URL&#x27;deki harf sayısı</td><td>sayısal (sayım)</td><td>sayı</td><td class="s">0</td><td>A</td></tr>
+<tr><td>LetterRatioInURL</td><td>Harflerin URL uzunluğuna oranı</td><td>sayısal (sürekli)</td><td>oran, 0–1</td><td class="s">0</td><td>A</td></tr>
+<tr><td>NoOfDegitsInURL</td><td>URL&#x27;deki rakam sayısı</td><td>sayısal (sayım)</td><td>sayı</td><td class="s">0</td><td>A</td></tr>
+<tr><td>DegitRatioInURL</td><td>Rakamların URL uzunluğuna oranı</td><td>sayısal (sürekli)</td><td>oran, 0–1</td><td class="s">0</td><td>A</td></tr>
+<tr><td>NoOfEqualsInURL</td><td>URL&#x27;deki &#x27;=&#x27; sayısı</td><td>sayısal (sayım)</td><td>sayı</td><td class="s">0</td><td>A</td></tr>
+<tr><td>NoOfQMarkInURL</td><td>URL&#x27;deki &#x27;?&#x27; sayısı</td><td>sayısal (sayım)</td><td>sayı</td><td class="s">0</td><td>A</td></tr>
+<tr><td>NoOfAmpersandInURL</td><td>URL&#x27;deki &#x27;&amp;&#x27; sayısı</td><td>sayısal (sayım)</td><td>sayı</td><td class="s">0</td><td>A</td></tr>
+<tr><td>NoOfOtherSpecialCharsInURL</td><td>URL&#x27;deki diğer özel karakterlerin (&#x27;/&#x27;, &#x27;-&#x27;, &#x27;.&#x27; vb.) sayısı</td><td>sayısal (sayım)</td><td>sayı</td><td class="s">0</td><td>A</td></tr>
+<tr><td>SpacialCharRatioInURL</td><td>Özel karakterlerin URL uzunluğuna oranı</td><td>sayısal (sürekli)</td><td>oran, 0–1</td><td class="s">0</td><td>A</td></tr>
+<tr><td>IsHTTPS</td><td>URL HTTPS ile mi başlıyor</td><td>ikili</td><td>0/1</td><td class="s">0</td><td>A</td></tr>
+<tr><td>LineOfCode</td><td>Sayfa kaynak kodundaki satır sayısı</td><td>sayısal (sayım)</td><td>satır</td><td class="s">0</td><td>B</td></tr>
+<tr><td>LargestLineLength</td><td>Kaynak koddaki en uzun satırın uzunluğu</td><td>sayısal (sayım)</td><td>karakter</td><td class="s">0</td><td>B</td></tr>
+<tr><td>HasTitle</td><td>Sayfada &lt;title&gt; var mı</td><td>ikili</td><td>0/1</td><td class="s">0</td><td>B</td></tr>
+<tr><td>Title</td><td>Sayfa başlığı</td><td>metin</td><td>metin</td><td class="s">0</td><td>dışarıda (kimlik)</td></tr>
+<tr><td>DomainTitleMatchScore</td><td>Alan adı ile sayfa başlığı arasındaki eşleşme skoru</td><td>sayısal (sürekli)</td><td>0–100</td><td class="s">0</td><td>B</td></tr>
+<tr><td>URLTitleMatchScore</td><td>URL ile sayfa başlığı arasındaki eşleşme skoru</td><td>sayısal (sürekli)</td><td>0–100</td><td class="s">0</td><td>B</td></tr>
+<tr><td>HasFavicon</td><td>Sayfada favicon var mı</td><td>ikili</td><td>0/1</td><td class="s">0</td><td>B</td></tr>
+<tr><td>Robots</td><td>robots.txt / robots meta etiketi var mı</td><td>ikili</td><td>0/1</td><td class="s">0</td><td>B</td></tr>
+<tr><td>IsResponsive</td><td>Sayfa mobil uyumlu (responsive) mu</td><td>ikili</td><td>0/1</td><td class="s">0</td><td>B</td></tr>
+<tr><td>NoOfURLRedirect</td><td>Sayfada başka URL&#x27;ye yönlendirme var mı</td><td>sayısal (sayım)</td><td>0/1</td><td class="s">0</td><td>B</td></tr>
+<tr><td>NoOfSelfRedirect</td><td>Aynı alan adına yönlendirme var mı</td><td>sayısal (sayım)</td><td>0/1</td><td class="s">0</td><td>B</td></tr>
+<tr><td>HasDescription</td><td>Sayfada description meta etiketi var mı</td><td>ikili</td><td>0/1</td><td class="s">0</td><td>B</td></tr>
+<tr><td>NoOfPopup</td><td>Açılır pencere (popup) sayısı</td><td>sayısal (sayım)</td><td>sayı</td><td class="s">0</td><td>B</td></tr>
+<tr><td>NoOfiFrame</td><td>iFrame sayısı</td><td>sayısal (sayım)</td><td>sayı</td><td class="s">0</td><td>B</td></tr>
+<tr><td>HasExternalFormSubmit</td><td>Form başka bir alan adına gönderiliyor mu</td><td>ikili</td><td>0/1</td><td class="s">0</td><td>B</td></tr>
+<tr><td>HasSocialNet</td><td>Sosyal ağ bağlantısı var mı</td><td>ikili</td><td>0/1</td><td class="s">0</td><td>B</td></tr>
+<tr><td>HasSubmitButton</td><td>Gönder (submit) düğmesi var mı</td><td>ikili</td><td>0/1</td><td class="s">0</td><td>B</td></tr>
+<tr><td>HasHiddenFields</td><td>Gizli form alanı var mı</td><td>ikili</td><td>0/1</td><td class="s">0</td><td>B</td></tr>
+<tr><td>HasPasswordField</td><td>Şifre alanı var mı</td><td>ikili</td><td>0/1</td><td class="s">0</td><td>B</td></tr>
+<tr><td>Bank</td><td>Sayfada bankacılıkla ilgili anahtar kelime var mı</td><td>ikili</td><td>0/1</td><td class="s">0</td><td>B</td></tr>
+<tr><td>Pay</td><td>Sayfada ödemeyle ilgili anahtar kelime var mı</td><td>ikili</td><td>0/1</td><td class="s">0</td><td>B</td></tr>
+<tr><td>Crypto</td><td>Sayfada kripto parayla ilgili anahtar kelime var mı</td><td>ikili</td><td>0/1</td><td class="s">0</td><td>B</td></tr>
+<tr><td>HasCopyrightInfo</td><td>Telif hakkı bilgisi var mı</td><td>ikili</td><td>0/1</td><td class="s">0</td><td>B</td></tr>
+<tr><td>NoOfImage</td><td>Görsel sayısı</td><td>sayısal (sayım)</td><td>sayı</td><td class="s">0</td><td>B</td></tr>
+<tr><td>NoOfCSS</td><td>CSS dosyası sayısı</td><td>sayısal (sayım)</td><td>sayı</td><td class="s">0</td><td>B</td></tr>
+<tr><td>NoOfJS</td><td>JavaScript dosyası sayısı</td><td>sayısal (sayım)</td><td>sayı</td><td class="s">0</td><td>B</td></tr>
+<tr><td>NoOfSelfRef</td><td>Aynı siteye işaret eden bağlantı sayısı</td><td>sayısal (sayım)</td><td>sayı</td><td class="s">0</td><td>B</td></tr>
+<tr><td>NoOfEmptyRef</td><td>Boş bağlantı (href=&#x27;#&#x27;) sayısı</td><td>sayısal (sayım)</td><td>sayı</td><td class="s">0</td><td>B</td></tr>
+<tr><td>NoOfExternalRef</td><td>Dış siteye işaret eden bağlantı sayısı</td><td>sayısal (sayım)</td><td>sayı</td><td class="s">0</td><td>B</td></tr>
+<tr><td>label</td><td>Hedef (orijinal): 1 = meşru, 0 = oltalama</td><td>ikili</td><td>0/1</td><td class="s">0</td><td>hedef</td></tr>
+</table>
+<h2>Ek B. Seçilen öznitelikler</h2>
+<p>Beş katmanın en az üçünde seçilenler (B yapılandırması). ANOVA-F'nin 30 özniteliğinin tamamı ağaç öneminin 40 özniteliği içindedir.</p>
+<table class="ek"><thead><tr><th>Grup</th><th>Öznitelikler</th></tr></thead>
+<tr><td>İki teknikte de, URL (9)</td><td>URLLength, NoOfLettersInURL, NoOfDegitsInURL, NoOfOtherSpecialCharsInURL, CharContinuationRate, LetterRatioInURL, DegitRatioInURL, SpacialCharRatioInURL, IsHTTPS</td></tr>
+<tr><td>İki teknikte de, sayfa (21)</td><td>LineOfCode, LargestLineLength, NoOfiFrame, NoOfImage, NoOfCSS, NoOfJS, NoOfSelfRef, NoOfEmptyRef, NoOfExternalRef, DomainTitleMatchScore, URLTitleMatchScore, HasTitle, HasFavicon, Robots, IsResponsive, HasDescription, HasSocialNet, HasSubmitButton, HasHiddenFields, Pay, HasCopyrightInfo</td></tr>
+<tr><td>Yalnız ağaç önemi (10)</td><td>DomainLength, NoOfSubDomain, NoOfQMarkInURL, TLDLength, HasPasswordField, Bank, TLD_com, TLD_org, TLD_uk, TLD_app</td></tr>
+</table>
+</body>
+</html>
