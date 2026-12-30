@@ -6,6 +6,9 @@ Girilen adres AÇILMAZ; yalnızca metni incelenir. Sunucu yalnız bu bilgisayard
 """
 import json
 import re
+import socket
+import sys
+import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -57,9 +60,24 @@ class Istek(BaseHTTPRequestHandler):
         pass
 
 
-if __name__ == "__main__":
-    print(f"PhishGuard demosu: http://127.0.0.1:{PORT}  (durdurmak için Ctrl+C)", flush=True)
+def calisiyor_mu() -> bool:
     try:
-        ThreadingHTTPServer(("127.0.0.1", PORT), Istek).serve_forever()
+        with socket.create_connection(("127.0.0.1", PORT), timeout=1):
+            return True
+    except OSError:
+        return False
+
+
+if __name__ == "__main__":
+    adres = f"http://127.0.0.1:{PORT}"
+    if calisiyor_mu():
+        print(f"Demo zaten açık: {adres}", flush=True)
+        webbrowser.open(adres)
+        sys.exit()
+    sunucu = ThreadingHTTPServer(("127.0.0.1", PORT), Istek)
+    print(f"PhishGuard demosu: {adres}  (durdurmak için Ctrl+C)", flush=True)
+    webbrowser.open(adres)
+    try:
+        sunucu.serve_forever()
     except KeyboardInterrupt:
         pass

@@ -74,7 +74,10 @@ try {
     Start-Sleep -Milliseconds 500
     if ($profil -like "$env:TEMP\phishguard_pdf_*") { Remove-Item $profil -Recurse -Force -Confirm:$false -ErrorAction SilentlyContinue }
 }
+$pdfNehir = $pdf.Replace($on, 'NehirSevil_23040301072_PhishGuard_FET445')
+Copy-Item -LiteralPath $pdf $pdfNehir -Force   # ortak rapor, Nehir'in teslim adiyla
 Write-Output "PDF: $pdf"
+Write-Output "PDF: $pdfNehir"
 
 # --- ALMS ZIP'leri: rapor ve video, teslim eden uyenin adiyla ---
 Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
@@ -90,7 +93,8 @@ foreach ($uye in 'YusufAkilli_23040301062', 'NehirSevil_23040301072') {
     try {
         foreach ($yol in $dosyalar) {
             $ad = $yol.Replace('\', '/')
-            if ($ad -match '_(ProjectReport\.pdf|Presentation\.mp4)$') { $ad = $ad.Replace('YusufAkilli_23040301062', $uye) }
+            if ($ad -match '_ProjectReport\.pdf$' -and $ad -notmatch $uye) { continue }
+            if ($ad -match '_Presentation\.mp4$') { $ad = $ad.Replace('YusufAkilli_23040301062', $uye) }
             [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($z, (Join-Path $kok $yol), "PhishGuard/$ad")
         }
     } finally { $z.Dispose() }
@@ -99,6 +103,7 @@ foreach ($uye in 'YusufAkilli_23040301062', 'NehirSevil_23040301072') {
 # --- GitHub'a tarayicidan yuklenecek kopya (web yuklemesi dosya basina 25 MB ve tek seferde 100 dosya kabul eder) ---
 $gh = Join-Path $cikis 'github'
 foreach ($yol in $dosyalar) {
+    if ($yol -match 'konusma_metni') { continue }   # konusma metni GitHub'a konmaz
     if ((Get-Item -LiteralPath (Join-Path $kok $yol) -Force).Length -gt 25MB) { Write-Warning "$yol 25 MB'tan buyuk; GitHub'a git ile gonderilmeli."; continue }
     $hedefDosya = Join-Path $gh $yol
     New-Item -ItemType Directory -Force (Split-Path $hedefDosya) | Out-Null

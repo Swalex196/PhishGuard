@@ -78,7 +78,7 @@ async function sor(url) {
   let r;
   try {
     r = await (await fetch("/tahmin", { method: "POST", body: JSON.stringify({ url }) })).json();
-  } catch { r = { hata: "Demo sunucusuna ulaşılamadı. Terminalde çalıştığını kontrol edin." }; }
+  } catch { r = { hata: "Demo çalışmıyor. Proje klasöründeki demo_baslat.bat dosyasına çift tıklayın, sonra http://127.0.0.1:8445 adresini açın." }; }
   $("sonuc").hidden = false;
   $("ayrinti").hidden = !!r.hata;
   $("url").textContent = r.hata ? "" : r.url;

@@ -7,9 +7,9 @@
 | Nehir Sevil | 23040301072 | Filtre: ANOVA F (`SelectKBest`) | Kukla · Lojistik regresyon, Naive Bayes · Rastgele orman, HGB | N1 veri sözlüğü + EDA, N2 modelleme, N3 sızıntı ablasyonu |
 | Yusuf Akıllı | 23040301062 | Gömülü: Extra Trees önemi (`SelectFromModel`) | Kukla · Karar ağacı, k-NN · Extra Trees, AdaBoost | Y1 modelleme, Y2 ekip karşılaştırması + hata analizi |
 
-- **Rapor:** [`reports/YusufAkilli_23040301062_PhishGuard_FET445_ProjectReport.pdf`](reports/YusufAkilli_23040301062_PhishGuard_FET445_ProjectReport.pdf)
+- **Rapor:** [`reports/YusufAkilli_23040301062_PhishGuard_FET445_ProjectReport.pdf`](reports/YusufAkilli_23040301062_PhishGuard_FET445_ProjectReport.pdf) · Nehir'in teslim adıyla aynı rapor: [`NehirSevil_…_ProjectReport.pdf`](reports/NehirSevil_23040301072_PhishGuard_FET445_ProjectReport.pdf)
 - **Proje önerisi:** [`reports/YusufAkilli_23040301062_PhishGuard_FET445_ProjectOutline.pdf`](reports/YusufAkilli_23040301062_PhishGuard_FET445_ProjectOutline.pdf)
-- **Sunum videosu:** YouTube bağlantısı: <!--VIDEO-->[YouTube bağlantısı eklenecek]<!--/VIDEO--> · `reports/<Ad>_<No>_PhishGuard_FET445_Presentation.mp4`
+- **Sunum videosu:** YouTube bağlantısı: <!--VIDEO-->https://youtu.be/_hbGgv4J0bU<!--/VIDEO--> · `reports/<Ad>_<No>_PhishGuard_FET445_Presentation.mp4`
 
 ## Araştırma sorusu
 

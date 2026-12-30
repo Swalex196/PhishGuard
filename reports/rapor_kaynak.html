@@ -33,7 +33,7 @@ figcaption b { color: #1f3864; }
 .kay p { padding-left: 20pt; text-indent: -20pt; font-size: 9.5pt; overflow-wrap: anywhere; }
 .yeni { break-before: page; margin-top: 0; }
 code { font: 9pt Consolas, monospace; }
-.ekip { font-size: 8pt; } .ekip td, .ekip th { padding: 2pt 4pt; } .ekip .son td[rowspan] { background: none; font-weight: 400; }
+.butun { break-inside: avoid; } .ekip { font-size: 8pt; } .ekip td, .ekip th { padding: 2pt 4pt; } .ekip .son td[rowspan] { background: none; font-weight: 400; }
 </style>
 </head>
 <body>
@@ -46,7 +46,7 @@ code { font: 9pt Consolas, monospace; }
 <tr><td>Rota</td><td>Sınıflandırma (ikili)</td></tr>
 <tr><td>Veri seti</td><td>PhiUSIIL Phishing URL Dataset [1], [2]</td></tr>
 <tr><td>GitHub deposu</td><td>https://github.com/Swalex196/PhishGuard</td></tr>
-<tr><td>Sunum videosu</td><td><!--VIDEO-->[YouTube bağlantısı eklenecek]<!--/VIDEO--></td></tr>
+<tr><td>Sunum videosu</td><td><!--VIDEO-->https://youtu.be/_hbGgv4J0bU<!--/VIDEO--></td></tr>
 </table>
 
 <div class="ozet">
@@ -144,10 +144,14 @@ code { font: 9pt Consolas, monospace; }
 </table>
 <p>Seçimler kararlıdır: ANOVA-F aynı 30 özniteliği beş katmanın hepsinde seçti; ağaç öneminde 37 öznitelik beş katmanın hepsinde yer aldı (liste Ek B'de). Katmanların çoğunda seçilenlere bakıldığında ANOVA-F'nin 30 özniteliğinin tamamı ağaç öneminin 40 özniteliği içindedir (Jaccard 0,75).</p>
 
+<p>F skoru en yüksek öznitelikler sayfa içeriği sayımlarıdır: <code>NoOfSelfRef</code>, <code>NoOfImage</code>, <code>LineOfCode</code> ve <code>NoOfExternalRef</code> (Şekil 3). URL tarafında en üstte <code>IsHTTPS</code> ve özel karakter sayısı yer alır; ikisi de §5.3'teki biçim farkını taşır. ANOVA-F'yi, 188 bin satırda karşılıklı bilgiden çok daha hızlı olduğu ve modelden bağımsız çalıştığı için seçtik.</p>
+<figure style="width:62%"><div class="kirp"><img style="margin-top:-3.6%" src="figures/n2_anova_skorlari.png" alt="ANOVA F skoruna göre ilk 30 öznitelik"></div>
+<figcaption><b>Şekil 3.</b> ANOVA F skoruna göre ilk 30 öznitelik (Nehir; eğitim kümesi, log ölçek). Modellerde seçim her katmanda yeniden öğrenilir.</figcaption></figure>
+
 <h2>7. Modeller</h2>
 <p>Doğrusal, olasılıksal, uzaklık tabanlı ve ağaç tabanlı yaklaşımları karşılaştırmak için sekiz model ailesi seçtik. Topluluk yöntemlerinden rastgele orman [7] ve Extra Trees [8] birçok ağacın ortalamasını alır; AdaBoost [9] ve HGB ise ağaçları sırayla, önceki hataları düzeltecek biçimde ekler.</p>
 <p class="tb">Tablo 6. Hiperparametre ızgaraları ve seçilen değerler (seçilmiş öznitelik kümesi)</p>
-<table>
+<table class="butun">
 <thead><tr><th>Model</th><th>Aranan değerler</th><th>Seçilen</th></tr></thead>
 <tr><td>Lojistik regresyon</td><td>C ∈ {0,01; 0,1; 1; 10; 100}; class_weight ∈ {yok, dengeli}</td><td>C = 100; dengeli</td></tr>
 <tr><td>Naive Bayes</td><td>var_smoothing ∈ {1e-9, 1e-6, 1e-3}</td><td>1e-3</td></tr>
@@ -172,7 +176,7 @@ code { font: 9pt Consolas, monospace; }
 </ul>
 <h3>8.2 Ekip karşılaştırması</h3>
 <p class="tb">Tablo 7. Ekip tablosu: B yapılandırmasında tüm modeller (5 katmanlı ÇD, ort. ± ss; son modellerde test skoru)</p>
-<table class="ekip">
+<table class="ekip butun">
 <thead><tr><th>Üye</th><th>Seçim yolu (n)</th><th>Model</th><th class="s">PR-AUC</th><th class="s">ROC-AUC</th><th class="s">F1</th><th class="s">Duyarlılık</th></tr></thead>
 <tr><td>Ortak</td><td>Yok</td><td>Kukla (çoğunluk)</td><td class="s">0,42707 ± 0,00001</td><td class="s">0,50000 ± 0,00000</td><td class="s">0,00000 ± 0,00000</td><td class="s">0,00000 ± 0,00000</td></tr>
 <tr><td rowspan="8">Nehir</td><td>Tümü (68)</td><td>Naive Bayes</td><td class="s">0,99646 ± 0,00025</td><td class="s">0,99833 ± 0,00011</td><td class="s">0,98863 ± 0,00084</td><td class="s">0,98162 ± 0,00139</td></tr>
@@ -192,17 +196,17 @@ code { font: 9pt Consolas, monospace; }
 <tr><td>Tümü (68)</td><td>AdaBoost</td><td class="s">1,00000 ± 0,00000</td><td class="s">1,00000 ± 0,00000</td><td class="s">0,99994 ± 0,00003</td><td class="s">0,99989 ± 0,00005</td></tr>
 <tr class="son"><td>Ağaç önemi (40)</td><td>AdaBoost (son model)</td><td class="s">1,00000 ± 0,00000<br>test: 1,00000</td><td class="s">1,00000 ± 0,00000<br>test: 1,00000</td><td class="s">0,99992 ± 0,00005<br>test: 0,99985</td><td class="s">0,99985 ± 0,00009<br>test: 0,99975</td></tr>
 </table>
-<p>1,00000 değerleri yuvarlanmıştır; modeller az da olsa hata yapar. Farkları görünür kılmak için Şekil 3 hatayı (1 − PR-AUC) log ölçeğinde gösterir.</p>
+<p>1,00000 değerleri yuvarlanmıştır; modeller az da olsa hata yapar. Farkları görünür kılmak için Şekil 4 hatayı (1 − PR-AUC) log ölçeğinde gösterir.</p>
 <figure><div class="kirp"><img style="margin-top:-3.3%" src="figures/y2_ekip_karsilastirma.png" alt="Modellerin PR-AUC hatası, log ölçek"></div>
-<figcaption><b>Şekil 3.</b> Tüm modellerin PR-AUC hatası (ÇD ort. ± ss; düşük olan iyidir). Grafikte 10⁻⁶'nın altındaki hatalar 10⁻⁶ olarak çizilmiştir.</figcaption></figure>
+<figcaption><b>Şekil 4.</b> Tüm modellerin PR-AUC hatası (ÇD ort. ± ss; düşük olan iyidir). Grafikte 10⁻⁶'nın altındaki hatalar 10⁻⁶ olarak çizilmiştir.</figcaption></figure>
 <ul>
 <li><b>Model aileleri:</b> tüm modeller kukla modelin çok üzerindedir. Topluluk modelleri ve lojistik regresyon en iyi gruptur. Naive Bayes en zayıf modeldir; korelasyonlu sayımlar koşullu bağımsızlık varsayımını bozar.</li>
 <li><b>Öznitelik seçimi:</b> 68 sütundan 30 ya da 40'a inmek PR-AUC'yi pratikte düşürmedi. Naive Bayes seçimden kazanç sağladı (+0,0019); karar ağacındaki küçük düşüş (−0,0004) katmanlar arası değişkenliğin içindedir. 0,5 eşiğindeki F1'de ise HGB ve rastgele orman tüm özniteliklerle biraz daha iyidir.</li>
-<li><b>Aşırı öğrenme:</b> eğitim ile ÇD PR-AUC'si arasındaki fark tüm modellerde 0,001'in altındadır; en büyük fark karar ağacındadır (0,0007). Sınırlandırılmamış tek ağaçta ise ezberleme görülür: derinlik 8'den sonra eğitim hatası düşmeye devam ederken doğrulama hatası düşmez (Şekil 4).</li>
+<li><b>Aşırı öğrenme:</b> eğitim ile ÇD PR-AUC'si arasındaki fark tüm modellerde 0,001'in altındadır; en büyük fark karar ağacındadır (0,0007). Sınırlandırılmamış tek ağaçta ise ezberleme görülür: derinlik 8'den sonra eğitim hatası düşmeye devam ederken doğrulama hatası düşmez (Şekil 5).</li>
 <li><b>Süre:</b> k-NN katman başına yaklaşık 23 saniye ile en yavaş tahmin yapan modeldir.</li>
 </ul>
 <figure style="width:58%"><div class="kirp"><img style="margin-top:-4.6%" src="figures/y1_agac_derinlik.png" alt="Karar ağacında derinliğe göre eğitim ve doğrulama hatası"></div>
-<figcaption><b>Şekil 4.</b> Karar ağacında derinlik ve aşırı öğrenme (tek katman).</figcaption></figure>
+<figcaption><b>Şekil 5.</b> Karar ağacında derinlik ve aşırı öğrenme (tek katman).</figcaption></figure>
 <h3>8.3 Son modeller ve test sonuçları</h3>
 <p class="tb">Tablo 8. Test kümesi sonuçları (eşik 0,5)</p>
 <table>
@@ -213,14 +217,24 @@ code { font: 9pt Consolas, monospace; }
 </table>
 <p>Kurala göre genel en iyi model AdaBoost'tur. Ancak iki son model arasındaki ÇD PR-AUC farkı milyonda birin altındadır ve testte hata sayıları 6'ya karşı 7'dir; bu ölçütlerle pratikte eşittirler. HGB daha az öznitelik kullanır ve ÇD'de katman başına yaklaşık 4 saniyede eğitilir (AdaBoost: 116 saniye). AdaBoost'u ayıran asıl üstünlük, §9.2'deki zor alt kümede daha sağlam olmasıdır.</p>
 <h3>8.4 Sızıntı deneyi</h3>
-<p>§5.2'deki üç sütunu çıkarma kararının etkisini ölçmek için lojistik regresyonu bu sütunlar dahilken yeniden eğittik. A yapılandırmasında PR-AUC 0,99912'den 0,99995'e çıktı; yani hata yaklaşık 17 kat azalmış göründü (Şekil 5). B'de skor zaten tavana yakın olduğu için kazanç çok küçüktür. Bu iyileşme gerçek bir tespit yeteneği değildir, çünkü söz konusu bilgi yeni bir URL için elde edilemez.</p>
+<p>§5.2'deki üç sütunu çıkarma kararının etkisini ölçmek için lojistik regresyonu bu sütunlar dahilken yeniden eğittik. A yapılandırmasında PR-AUC 0,99912'den 0,99995'e çıktı; yani hata yaklaşık 17 kat azalmış göründü (Şekil 6). B'de skor zaten tavana yakın olduğu için kazanç çok küçüktür (Tablo 9). Bu iyileşme gerçek bir tespit yeteneği değildir, çünkü söz konusu bilgi yeni bir URL için elde edilemez.</p>
+<p class="tb">Tablo 9. Sızıntılı üç sütunun lojistik regresyona etkisi (Nehir; ÇD ort.)</p>
+<table>
+<thead><tr><th>Yapılandırma</th><th>Ölçüt</th><th class="s">Sütunlar hariç</th><th class="s">Sütunlar dahil</th><th class="s">Fark (ort. ± ss)</th><th class="s">Arttığı katman</th></tr></thead>
+<tr><td rowspan="3">A: yalnız URL</td><td>PR-AUC</td><td class="s">0,99912</td><td class="s">0,99995</td><td class="s">+0,0008 ± 0,0002</td><td class="s">5 / 5</td></tr>
+<tr><td>F1</td><td class="s">0,99719</td><td class="s">0,99940</td><td class="s">+0,0022 ± 0,0003</td><td class="s">5 / 5</td></tr>
+<tr><td>Duyarlılık</td><td class="s">0,99457</td><td class="s">0,99881</td><td class="s">+0,0042 ± 0,0005</td><td class="s">5 / 5</td></tr>
+<tr><td rowspan="3">B: URL + sayfa</td><td>PR-AUC</td><td class="s">1,00000</td><td class="s">1,00000</td><td class="s">+0,0000 ± 0,0000</td><td class="s">5 / 5</td></tr>
+<tr><td>F1</td><td class="s">0,99978</td><td class="s">0,99990</td><td class="s">+0,0001 ± 0,0001</td><td class="s">5 / 5</td></tr>
+<tr><td>Duyarlılık</td><td class="s">0,99965</td><td class="s">0,99980</td><td class="s">+0,0001 ± 0,0001</td><td class="s">4 / 5</td></tr>
+</table>
 <figure style="width:58%"><div class="kirp"><img style="margin-top:-4.3%" src="figures/n3_sizinti_ablasyon.png" alt="Sızıntılı sütunlar dahil ve hariç PR-AUC hatası"></div>
-<figcaption><b>Şekil 5.</b> Sızıntılı sütunların lojistik regresyon hatasına etkisi (ÇD ort. ± ss, log ölçek).</figcaption></figure>
+<figcaption><b>Şekil 6.</b> Sızıntılı sütunların lojistik regresyon hatasına etkisi (ÇD ort. ± ss, log ölçek).</figcaption></figure>
 
 <h2>9. Araştırma sorusunun yanıtı</h2>
 <h3>9.1 Tüm veride yalnız URL ile URL + sayfa</h3>
 <p>Son modelleri aynı hiperparametrelerle A yapılandırmasında yeniden değerlendirdik. B her iki modelde ve beş katmanın hepsinde daha iyidir, fakat fark küçük görünür.</p>
-<p class="tb">Tablo 9. A ve B karşılaştırması (ÇD ort.)</p>
+<p class="tb">Tablo 10. A ve B karşılaştırması (ÇD ort.)</p>
 <table>
 <thead><tr><th>Model</th><th>Ölçüt</th><th class="s">A: yalnız URL</th><th class="s">B: URL + sayfa</th><th class="s">B − A (ort. ± ss)</th></tr></thead>
 <tr><td rowspan="2">HGB</td><td>PR-AUC</td><td class="s">0,99908</td><td class="s">1,00000</td><td class="s">+0,00091 ± 0,00016</td></tr>
@@ -231,7 +245,7 @@ code { font: 9pt Consolas, monospace; }
 <p>Öneride belirlenen ölçütlerin tümü test kümesinde sağlandı: A için PR-AUC 0,9985'tir (hedef ≥ 0,95). Kesinlik ≥ 0,95 koşuluyla ÇD tahminlerinden seçilen eşikte test kesinliği 0,960, duyarlılığı 0,995'tir (hedef ≥ 0,90). En zayıf gerçek model bile (0,9965) kukla modelin (0,427) çok üzerindedir. Bir sonraki deney, bu sonucun neden iyimser olduğunu gösterir.</p>
 <h3>9.2 URL biçimi kısayolu kaldırıldığında</h3>
 <p>Modelleri yalnızca zor alt kümede, yani tüm URL'lerin aynı biçimde olduğu 108.399 satırda (519 oltalama) aynı katmanlarla eğitip değerlendirdik. Burada rastgele bir modelin PR-AUC değeri yaklaşık 0,005'tir.</p>
-<p class="tb">Tablo 10. Zor alt kümede eğitilen ve değerlendirilen modeller (ÇD ort. ± ss)</p>
+<p class="tb">Tablo 11. Zor alt kümede eğitilen ve değerlendirilen modeller (ÇD ort. ± ss)</p>
 <table>
 <thead><tr><th>Model</th><th>Yapılandırma</th><th class="s">PR-AUC</th><th class="s">Duyarlılık</th></tr></thead>
 <tr><td rowspan="2">HGB</td><td>A: yalnız URL</td><td class="s">0,2618 ± 0,0804</td><td class="s">0,2533</td></tr>
@@ -240,20 +254,31 @@ code { font: 9pt Consolas, monospace; }
 <tr><td>B: URL + sayfa</td><td class="s">0,9965 ± 0,0066</td><td class="s">0,9848</td></tr>
 </table>
 <figure style="width:88%"><div class="kirp"><img style="margin-top:-4.1%" src="figures/y2_zor_pr_egrileri.png" alt="Zor alt kümede kesinlik-duyarlılık eğrileri"></div>
-<figcaption><b>Şekil 6.</b> Zor alt kümede kesinlik–duyarlılık eğrileri. Yalnız URL ile (sol) kesinlik hızla düşer; sayfa içeriğiyle (sağ) yüksek kalır.</figcaption></figure>
+<figcaption><b>Şekil 7.</b> Zor alt kümede kesinlik–duyarlılık eğrileri. Yalnız URL ile (sol) kesinlik hızla düşer; sayfa içeriğiyle (sağ) yüksek kalır.</figcaption></figure>
 <p>Yalnız URL modelleri rastgele düzeyin üzerindedir, yani URL'de biçimden bağımsız bir miktar sinyal vardır. Ancak oltalamaların yaklaşık dörtte üçünü kaçırırlar ve 0,95 hedefinin çok altında kalırlar.</p>
 <p><b>Yanıt:</b> Bu veri setinde yalnız URL ile elde edilen yaklaşık 0,999'luk PR-AUC'nin büyük kısmı URL biçimi kısayolundan gelir. Aynı biçimdeki URL'leri ayırmak için sayfa içeriği gereklidir; katkısı tüm veride 0,001 düzeyinde görünürken zor alt kümede 0,66–0,69 PR-AUC'dir.</p>
 <h3>9.3 Hata analizi</h3>
 <figure style="width:78%"><div class="kirp"><img style="margin-top:-5.4%" src="figures/y2_karisiklik.png" alt="B ve A için karışıklık matrisleri"></div>
-<figcaption><b>Şekil 7.</b> AdaBoost'un test kümesi karışıklık matrisleri: B (sol) ve A (sağ).</figcaption></figure>
-<p>B modeli testte 1 yanlış alarm verdi ve 5 oltalamayı kaçırdı. A modelinde bu sayılar 87 ve 174'tür. A'nın 87 yanlış alarmının tamamı zor alt kümededir; bu alt kümedeki 124 oltalamanın 94'ünü (%76) kaçırdı. B ise yalnız 3'ünü kaçırdı.</p>
+<figcaption><b>Şekil 8.</b> AdaBoost'un test kümesi karışıklık matrisleri: B (sol) ve A (sağ).</figcaption></figure>
+<p>AdaBoost'un B sürümü testte 1 yanlış alarm verdi ve 5 oltalamayı kaçırdı. A sürümünde bu sayılar 87 ve 174'tür. A'nın 87 yanlış alarmının tamamı zor alt kümededir; bu alt kümedeki 124 oltalamanın 94'ünü (%76) kaçırdı. B ise yalnız 3'ünü kaçırdı.</p>
 <p>A'nın tipik hatası, <code>https://www.alanadi.uzantı</code> biçimindeki oltalama adreslerini meşru sanmasıdır. B bunları sayfa içeriğinden yakalar: incelenen örneklerde sayfa 2–11 satırdır ve hiç dış bağlantı içermez. B'nin kaçırdığı beş oltalama sayfası ise 149–1.122 satırla daha doludur ve olasılıkları 0,38–0,50 arasında, yani eşiğe yakındır.</p>
+<p class="tb">Tablo 12. Son modellerin test hataları (eşik 0,5; 20.104 oltalama, 26.970 meşru)</p>
+<table>
+<thead><tr><th>Model</th><th>Yapılandırma</th><th class="s">Yanlış alarm</th><th class="s">Kaçan oltalama</th><th class="s">Zor alt kümede kaçan (124)</th></tr></thead>
+<tr><td>HGB (Nehir)</td><td>B: URL + sayfa</td><td class="s">1</td><td class="s">6</td><td class="s">1</td></tr>
+<tr><td>AdaBoost (Yusuf)</td><td>B: URL + sayfa</td><td class="s">1</td><td class="s">5</td><td class="s">3</td></tr>
+<tr><td>AdaBoost (Yusuf)</td><td>A: yalnız URL</td><td class="s">87</td><td class="s">174</td><td class="s">94</td></tr>
+</table>
+<p>Nehir'in HGB modeli de benzer biçimde hata yapar: kaçırdığı altı oltalama sayfası 129–1.122 satırdır, yani boş sayfalar değildir. Bunların üçünü AdaBoost da kaçırır. HGB'nin bu altı sayfaya verdiği olasılıklar 0,07–0,44 arasındadır; AdaBoost'unkilerden (0,38–0,50) eşiğe daha uzak oldukları için eşiği biraz düşürmek HGB'nin tüm hatalarını düzeltmez.</p>
 <h3>9.4 Modeller neye bakıyor?</h3>
-<p>Permütasyon önemi, bir öznitelik karıştırıldığında PR-AUC'nin ne kadar düştüğünü ölçer (Şekil 8). A modeli büyük ölçüde <code>IsHTTPS</code>'e (düşüş ≈ 0,27) ve özel karakter sayısına dayanır; ikisi de URL biçimi kısayolunun parçasıdır. B'de de ilk sırada <code>IsHTTPS</code>, ikinci sırada <code>LineOfCode</code> vardır, fakat düşüşler 0,001 ve altındadır. Bu, B'de özniteliklerin birbirini yedeklediğini gösterir. Aynı zamanda B'nin de mümkün olduğunda kısayolu kullandığına işaret eder; bu nedenle asıl kanıt §9.2'deki kısayolsuz deneydir.</p>
+<p>Permütasyon önemi, bir öznitelik karıştırıldığında PR-AUC'nin ne kadar düştüğünü ölçer (Şekil 9). A modeli büyük ölçüde <code>IsHTTPS</code>'e (düşüş ≈ 0,27) ve özel karakter sayısına dayanır; ikisi de URL biçimi kısayolunun parçasıdır. B'de de ilk sırada <code>IsHTTPS</code>, ikinci sırada <code>LineOfCode</code> vardır, fakat düşüşler 0,001 ve altındadır. Bu, B'de özniteliklerin birbirini yedeklediğini gösterir. Aynı zamanda B'nin de mümkün olduğunda kısayolu kullandığına işaret eder; bu nedenle asıl kanıt §9.2'deki kısayolsuz deneydir.</p>
 <figure><div class="kirp"><img style="margin-top:-3.8%" src="figures/y2_permutasyon.png" alt="B ve A için permütasyon önemleri"></div>
-<figcaption><b>Şekil 8.</b> AdaBoost için permütasyon önemi (testten 10.000 satır). İki grafiğin yatay eksen ölçekleri farklıdır.</figcaption></figure>
+<figcaption><b>Şekil 9.</b> AdaBoost için permütasyon önemi (testten 10.000 satır). İki grafiğin yatay eksen ölçekleri farklıdır.</figcaption></figure>
+<p>Nehir'in lojistik regresyonu aynı tabloyu doğrusal bir modelden gösterir (Şekil 10). Mutlak değeri en büyük katsayı <code>IsHTTPS</code>'indir (yaklaşık −7,4; meşru yönünde), onu <code>LineOfCode</code> (yaklaşık −4,9) izler; bunlar AdaBoost'un B sürümünde de ilk iki özniteliktir. Oltalama yönünde URL'deki harf ve özel karakter oranları ile rakam sayısı öne çıkar. Birbiriyle ilişkili özniteliklerde katsayılar paylaşıldığı için tek tek katsayılar nedensellik olarak okunmamalıdır.</p>
+<figure style="width:64%"><div class="kirp"><img style="margin-top:-3.6%" src="figures/n2_lr_katsayilar.png" alt="Lojistik regresyonun en büyük pozitif ve negatif katsayıları"></div>
+<figcaption><b>Şekil 10.</b> Lojistik regresyon katsayıları (Nehir; B, 68 sütun). Kırmızı oltalama, mavi meşru yönündedir.</figcaption></figure>
 <h3>9.5 Karar eşiği</h3>
-<p>Öneride “kesinlik ≥ 0,95 iken en yüksek duyarlılık” kuralını koymuştuk. Modeller sınıfları çok iyi ayırdığı için kural gereğinden düşük eşikler seçti. B modelinde eşik 0,275 olunca kaçan oltalama 5'ten 0'a indi, fakat yanlış alarm 1'den 894'e çıktı ve F1 0,99985'ten 0,97825'e düştü. Sık yanlış alarm kullanıcının uyarıları görmezden gelmesine yol açabileceği için bu veride 0,5 eşiği daha dengelidir. Eşik, sabit bir kesinlik sınırı yerine yanlış alarm ile kaçan oltalamanın maliyetine göre seçilmelidir.</p>
+<p>Öneride “kesinlik ≥ 0,95 iken en yüksek duyarlılık” kuralını koymuştuk. Modeller sınıfları çok iyi ayırdığı için kural gereğinden düşük eşikler seçti. AdaBoost'un B sürümünde eşik 0,275 olunca kaçan oltalama 5'ten 0'a indi, fakat yanlış alarm 1'den 894'e çıktı ve F1 0,99985'ten 0,97825'e düştü. HGB'de de aynı sorun görüldü: kural 0,0002 eşiğini seçti, kaçan oltalama 6'dan 0'a indi, yanlış alarm 1'den 965'e çıktı ve F1 0,99983'ten 0,97656'ya düştü. Sık yanlış alarm kullanıcının uyarıları görmezden gelmesine yol açabileceği için bu veride 0,5 eşiği daha dengelidir. Eşik, sabit bir kesinlik sınırı yerine yanlış alarm ile kaçan oltalamanın maliyetine göre seçilmelidir.</p>
 
 <h3>9.6 Demo: aynı site, iki farklı yanıt</h3>
 <p>Bulguyu elle denenebilir kılmak için, yazılan adresi açmadan yalnız metnine bakarak tahmin veren yerel bir sayfa hazırladık (<code>demo/</code>). Model, A yapılandırmasındaki AdaBoost'un aynı hiperparametrelerle eğitilmiş halidir; öznitelikler veri setinden okunmaz, URL metninden hesaplanır (ÇD PR-AUC 0,9984 ± 0,0002). Model <code>https://www.wikipedia.org</code> için 0,29 skorla “meşru”, aynı sitenin makalesi <code>https://tr.wikipedia.org/wiki/Oltalama</code> için 0,68 ile “oltalama” der. Uydurma <code>http://hesap-dogrula.example/giris.php?id=48213</code> adresi 0,86 ile yakalanır, ama <code>https://www.hesap-dogrula.example</code> biçiminde yazılınca 0,43 ile “meşru” sayılır. Bunlar tek tek örneklerdir, ölçüm değildir; §9.2'deki kısayolun nasıl göründüğünü gösterir.</p>
@@ -289,7 +314,7 @@ code { font: 9pt Consolas, monospace; }
 <h2>Yeniden üretilebilirlik</h2>
 <p>Kod Python 3.12 ile test edilmiştir ve rastgelelik <code>SEED = 42</code> ile sabitlenmiştir. <code>pip install -r requirements.txt</code> ve ardından <code>python tum_notebooklari_calistir.py</code> komutu veriyi UCI'den indirir ve beş notebook'u sırayla çalıştırır (20 çekirdekte yaklaşık 45 dakika).</p>
 
-<h2 class="yeni">Kaynakça</h2>
+<h2>Kaynakça</h2>
 <div class="kay">
 <p>[1] A. Prasad ve S. Chandra, “PhiUSIIL Phishing URL (Website),” UCI Machine Learning Repository, 2024. [Çevrimiçi]. Erişim: https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset</p>
 <p>[2] A. Prasad ve S. Chandra, “PhiUSIIL: A diverse security profile empowered phishing URL detection framework based on similarity index and incremental learning,” <i>Computers &amp; Security</i>, cilt 136, Makale no. 103545, 2024, doi: 10.1016/j.cose.2023.103545.</p>
